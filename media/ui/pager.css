@@ -1,0 +1,156 @@
+/* pager.css — 單頁瀏覽模式（搭配 pager.js） */
+
+html.pg-on, html.pg-on body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }
+html.pg-on { scroll-behavior: auto; }
+
+.pg-page { box-sizing: border-box; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.pg-page::-webkit-scrollbar { display: none; }
+.pg-page[hidden] { display: none !important; }
+.pg-page > *:first-child { margin-top: 0 !important; }
+
+/* 底部翻頁列 */
+.pg-bar {
+  position: fixed; left: 50%; bottom: 10px; z-index: 100000;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px;
+  height: 44px; padding: 0 6px;
+  color: #f4f0e4; background: rgba(20, 32, 25, .94);
+  border: 1px solid #f0c96f; border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+  font: 700 13px/1 "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  backdrop-filter: blur(8px);
+  -webkit-user-select: none; user-select: none;
+}
+.pg-bar button {
+  width: 40px; height: 34px; border: 0; border-radius: 999px;
+  color: #f0c96f; background: transparent; font-size: 26px; line-height: 1; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pg-bar button:active { background: rgba(255, 255, 255, .12); }
+.pg-bar button:disabled { opacity: .25; cursor: default; }
+.pg-status { display: flex; align-items: center; gap: 10px; min-width: 120px; padding: 0 8px; justify-content: center; white-space: nowrap; }
+.pg-title { max-width: 220px; overflow: hidden; text-overflow: ellipsis; color: #adc0b6; font-weight: 600; }
+.pg-title:empty { display: none; }
+.pg-count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; }
+
+/* 返回入口的浮動按鈕改靠左下，避免和翻頁列重疊 */
+html.pg-on .portal-back { bottom: 14px; left: 14px; min-height: 40px; }
+@media (max-width: 640px) { html.pg-on .portal-back { display: none; } }
+
+/* ---- 教科書 ---- */
+html.pg-book .book-page { overflow: hidden !important; padding-bottom: 0 !important; }
+html.pg-book .book-page.is-active { animation: none; }
+html.pg-book .book-footer { display: none !important; }
+html.pg-book #book-main { height: calc(100% - var(--header)) !important; }
+html.pg-book .page-number { display: none; }
+
+/* ---- 學生操作網頁 ---- */
+html.pg-lesson .lesson-stage { padding-bottom: 0 !important; padding-top: clamp(18px, 3vw, 32px) !important; animation: none; }
+html.pg-lesson .lesson-nav { overflow-y: auto; }
+html.pg-lesson main { overflow: hidden; }
+html.pg-lesson .pg-page > .stage-header { margin-top: 0; }
+
+/* ---- 一般文件（入口、指引、備援） ---- */
+html.pg-doc .hero { min-height: 0 !important; height: auto; padding-top: clamp(28px, 5vw, 64px) !important; padding-bottom: clamp(48px, 7vw, 92px) !important; }
+html.pg-doc main { padding-bottom: 0 !important; }
+html.pg-doc .section { padding-top: 10px !important; padding-bottom: 0 !important; scroll-margin-top: 0; }
+html.pg-doc .section-head { margin-bottom: 14px; }
+html.pg-doc .closing { margin-top: 24px; }
+html.pg-doc .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.pg-doc body > header:not(.hero) { padding-top: 24px; padding-bottom: 24px; }
+html.pg-doc body > footer { display: block; }
+html.pg-doc body > footer[hidden] { display: none; }
+html.pg-doc [hidden] { display: none !important; }
+
+/* 列印時還原成連續文件 */
+@media print {
+  html.pg-on, html.pg-on body { height: auto; overflow: visible !important; }
+  .pg-bar { display: none !important; }
+  .pg-page, .pg-page[hidden] { display: block !important; height: auto !important; overflow: visible !important; }
+  html.pg-doc [hidden] { display: block !important; }
+}
+
+.pg-root { display: block; }
+html.pg-doc .pg-root > .pg-page > main, html.pg-doc .pg-root > .pg-page > main[data-pg-clone] { padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; }
+html.pg-doc .section-head h2 { font-size: clamp(26px, 3vw, 34px); }
+html.pg-doc .section-head h2::after { margin-top: 8px; }
+html.pg-doc .section-head p { margin-top: 8px; }
+html.pg-doc .section-head { gap: 16px; }
+html.pg-book .cover-page > .pg-page { position: relative; overflow: visible; }
+
+/* 教科書：雙欄 grid 改單欄，讓段落與圖可以分開換頁 */
+html.pg-book .reading-grid, html.pg-book .reading-grid.reverse, html.pg-book .water-reading-layout, html.pg-book .closing-grid { display: block; max-width: 1100px; }
+html.pg-book .reading-grid > * + *, html.pg-book .water-reading-layout > * + *, html.pg-book .closing-grid > * + * { margin-top: 22px; }
+html.pg-book .multimodal-figure { position: static; }
+html.pg-book .chapter-head { margin-bottom: 18px; }
+html.pg-book .chapter-deck { margin-bottom: 0; }
+html.pg-book .film-section, html.pg-book .concept-figure-stack { display: block; }
+html.pg-book .film-section > * + *, html.pg-book .concept-figure-stack > * + * { margin-top: 22px; }
+html.pg-book .water-stage { height: 290px; min-height: 240px; }
+html.pg-book .probe-canvas { height: 100px !important; }
+
+/* 學生頁：縮小留白，讓互動面板更容易一頁放下 */
+html.pg-lesson .lesson-stage { padding-top: 10px !important; }
+html.pg-lesson .activity-block { padding: 16px 20px; margin-bottom: 14px; }
+html.pg-lesson .response-block { padding: 14px 18px; margin: 12px 0; }
+html.pg-lesson .stage-header { margin-bottom: 12px; }
+
+/* 學生頁：題卡要整張放進一頁，縮小內部留白與畫布 */
+html.pg-lesson .app-header { min-height: 60px; padding-top: 6px; padding-bottom: 6px; }
+html.pg-lesson .progress-strip { top: 60px; height: 30px; }
+html.pg-lesson .lesson-nav { top: 90px; height: calc(100vh - 90px); }
+html.pg-lesson .question-card { margin: 12px 0; padding: 14px 18px; }
+html.pg-lesson .choice-grid { margin: 10px 0; gap: 8px; }
+html.pg-lesson .choice-grid label { min-height: 40px; padding: 8px 10px; }
+html.pg-lesson .draw-top { margin: 10px 0 6px; }
+html.pg-lesson .drawing-pad.screen-pad { max-width: 560px; margin: 0 auto; }
+html.pg-lesson .text-field { margin-top: 8px; }
+html.pg-lesson .text-field textarea, html.pg-lesson .fallback-field textarea { min-height: 52px; height: 52px; }
+html.pg-lesson .card-actions { margin-top: 10px; }
+html.pg-lesson .response-block + .response-block { margin-top: 10px; }
+
+/* 無設備備援頁：body 自帶上下 30px margin，疊上 height:100% 會超出視窗 30px 被裁掉 */
+html.pg-doc body.plain-doc { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 14px; box-sizing: border-box; }
+
+/* 第 2 節裝置示意卡：981 到 1100px 時頁內側欄還在，主欄只剩約 700px，原本五欄的最小寬度加起來放不下，右側會被裁掉 */
+@media (min-width: 981px) and (max-width: 1100px) {
+  html.pg-lesson .apparatus-card { padding: 18px; gap: 8px; grid-template-columns: 130px minmax(60px, 1fr) 50px minmax(90px, .72fr) 170px; }
+  html.pg-lesson .apparatus-card > * { min-width: 0; }
+}
+
+/* Keep the water view and its controls together within one reading page. */
+html.pg-lesson .water-frame { min-height: 0; padding: 10px; }
+html.pg-lesson .water-frame .water-3d-host { height: min(28vh, 250px); min-height: 170px; aspect-ratio: auto; }
+html.pg-lesson .water-frame > canvas { max-height: min(28vh, 250px); object-fit: contain; }
+html.pg-lesson .water-lab .inquiry-controls { margin: 7px 10px; }
+html.pg-lesson .water-lab .probe-panel { padding: 12px; }
+@media (min-width:750px) { html.pg-lesson .water-layout { grid-template-columns: minmax(0,1.4fr) minmax(210px,.9fr); } }
+/* Fit the rope simulation with its controls; retain the canvas aspect ratio. */
+html.pg-lesson #rope-sim { display:block; height:min(32vh,300px); width:auto; max-width:100%; margin-inline:auto; }
+html.pg-lesson .q1-submit-check { padding:14px; }
+html.pg-lesson .rope-lab .lab-heading { padding:10px 14px; }
+html.pg-lesson .rope-lab .case-tabs { padding:6px 12px 0; }
+html.pg-lesson .rope-lab .case-tab { min-height:36px; padding:6px 10px; }
+html.pg-lesson .rope-lab .canvas-frame { padding:8px; }
+html.pg-lesson .rope-lab #rope-sim { height:min(28vh,220px); object-fit:contain; }
+html.pg-lesson .rope-lab .sim-controls { padding:8px 12px; gap:6px; }
+html.pg-lesson .rope-lab .sim-controls button { min-height:36px; padding:6px 10px; font-size:.85rem; }
+html.pg-lesson .rope-lab .probe-readout > div { padding:7px 12px; }
+html.pg-lesson .rope-lab .model-note { padding:8px 12px; }
+
+/* Reserve a separate line for a missing-work hint, above the page controls. */
+.pg-gate-note { position:fixed; z-index:100001; left:50%; bottom:62px; transform:translateX(-50%); max-width:calc(100% - 24px); padding:4px 10px; border-radius:8px; color:#8d3434; background:#fff6e3; font:700 12px/1.5 "PingFang TC",system-ui,sans-serif; text-align:center; }
+.pg-gate-note[hidden] { display:none!important; }
+html.pg-lesson .pg-bar { max-width:calc(100% - 20px); box-sizing:border-box; }
+html.pg-lesson .pg-status { min-width:0; gap:8px; }
+html.pg-lesson .pg-title { max-width:min(220px,40vw); }
+html.pg-lesson .pg-bar button { flex:none; }
+@media(max-width:600px){
+ html.pg-lesson .inquiry-table { min-width:0; width:100%; table-layout:fixed; font-size:12px; }
+ html.pg-lesson .inquiry-table th,html.pg-lesson .inquiry-table td { padding:5px 3px; overflow-wrap:anywhere; }
+ html.pg-lesson .inquiry-table input,html.pg-lesson .inquiry-table textarea,html.pg-lesson .inquiry-table select { min-width:0; padding:6px 3px; font-size:12px; }
+ html.pg-lesson .pg-status { padding:0 4px; gap:6px; }
+ html.pg-lesson .pg-gate-note { font-size:11px; }
+}
+@media print { .pg-gate-note { display:none!important; } }
+html.pg-lesson .q1-submit-check > .response-card { display:block; }

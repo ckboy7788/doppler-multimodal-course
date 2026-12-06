@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e4f4a">
+  <title>第1節課｜都卜勒效應</title>
+  <link rel="stylesheet" href="../../media/ui/lesson-base.css">
+  <link rel="stylesheet" href="../../media/ui/student.css">
+  <link rel="stylesheet" href="../../media/ui/embed.css"><script src="../../media/ui/lucide.min.js" defer></script><script src="../../media/ui/embed.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#lesson-main">跳到課程內容</a>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div><p>第1節課50分鐘｜單循環探究</p><h1>都卜勒效應</h1></div>
+    </div>
+    <div class="header-tools">
+      <span class="save-state" id="save-state" aria-live="polite"><i></i>尚未開始</span>
+      <button class="btn btn-ghost btn-sm" id="quick-download" type="button">下載目前紀錄</button>
+    </div>
+  </header>
+  <div class="progress-rail" aria-label="課程進度"><div id="progress-fill"></div></div>
+
+  <div class="app-shell">
+    <aside class="lesson-nav" aria-label="課程活動">
+      <div class="nav-summary"><b>50分鐘 · 單循環探究</b><p>先保留預測，再聽聲音、看波前、操作模擬，最後判讀光譜。</p></div>
+      <nav id="stage-nav">
+        <button class="nav-item is-current" type="button" data-nav="0"><span>00</span><b>準備</b><small>上課資料</small></button>
+        <button class="nav-item" type="button" data-nav="1" disabled><span>01</span><b>Q1 預測</b><small>0–3分</small></button>
+        <button class="nav-item" type="button" data-nav="2" disabled><span>02</span><b>Q2–Q3 聽與看</b><small>3–10分</small></button>
+        <button class="nav-item" type="button" data-nav="3" disabled><span>03</span><b>Q4 波前圖</b><small>10–24分</small></button>
+        <button class="nav-item" type="button" data-nav="4" disabled><span>04</span><b>Q5 觀察者移動</b><small>24–33分</small></button>
+        <button class="nav-item" type="button" data-nav="5" disabled><span>05</span><b>Q6–Q7 結論與光</b><small>33–44分</small></button>
+        <button class="nav-item" type="button" data-nav="6" disabled><span>06</span><b>課末四題</b><small>44–50分</small></button>
+        <button class="nav-item" type="button" data-nav="7" disabled><span>07</span><b>完成與詳解</b><small>下載紀錄</small></button>
+      </nav>
+      <div class="nav-note"><b>離線本機版</b><p>回答只存在目前的瀏覽器，不會自動上傳。</p><button id="reset-course" class="text-danger" type="button">清除本機紀錄並重來</button></div>
+    </aside>
+
+    <main id="lesson-main" tabindex="-1">
+
+      <!-- 0 準備 -->
+      <section class="lesson-stage" data-stage="0">
+        <div class="stage-hero">
+          <div><p class="kicker">第1節｜50分鐘</p><h2>救護車經過時，<br>音高為什麼會改變？</h2>
+            <p class="lead">警笛一直發出同樣的聲音，經過你身旁時聽到的音高卻會突然變低。今天先保留你的預測，再用聲音、波前圖和模擬找出原因，最後把同一個想法用到星系的光。</p></div>
+          <div class="wave-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="two-col" style="margin-top:22px">
+          <div class="panel class-rules"><h3>三個步驟</h3><ol>
+            <li><b>先預測</b><span>畫出你預期聽到的音高與音量，之後不擦掉。</span></li>
+            <li><b>再比較</b><span>聽聲音、量波前間距、操作模擬並記錄數字。</span></li>
+            <li><b>用證據解釋</b><span>寫結論、判讀光譜、查核一段說法，再做四題單選。</span></li></ol>
+            <p class="notice">請準備耳機或接上喇叭。作答會儲存在這台裝置的瀏覽器。</p></div>
+          <div class="panel"><h3>上課資料</h3>
+            <div class="field-grid">
+              <label>班級<input type="text" data-qid="META_CLASS" autocomplete="off"></label>
+              <label>座號<input type="text" data-qid="META_SEAT" autocomplete="off" inputmode="numeric"></label>
+              <label>學生代碼 <em>必填</em><input type="text" data-qid="META_CODE" autocomplete="off" placeholder="例：A101-12" data-required></label>
+              <label>姓名（可留白）<input type="text" data-qid="META_NAME" autocomplete="off"></label>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" data-next="0">開始 Q1</button>
+            <p class="validation" data-validation="0"></p></div>
+        </div>
+      </section>
+
+      <!-- 1 Q1 -->
+      <section class="lesson-stage" data-stage="1" hidden>
+        <div class="stage-title"><div><p class="kicker">0–3分鐘｜先保留想法</p><h2>Q1　預測救護車經過時聽到的聲音</h2></div><span class="phase-pill predict">現象觀察與察覺問題</span></div>
+        <div class="prompt-band"><b>情境</b><p>救護車鳴著警笛，從遠處駛近（A）、經過你身旁（B），再駛離（C）。你站在路邊不動。</p></div>
+        <figure class="figure-card"><img src="../../media/doppler/f1-ambulance.png" alt="救護車在A駛近、B經過、C駛離三個位置，觀察者站在路邊"></figure>
+        <article class="question-card">
+          <div class="question-head"><span>Q1</span><div><h3>在下方畫出你預期聽到的「音高」與「音量」隨時間的變化</h3><p>上半部畫音高，下半部畫音量。橫軸是時間，A、B、C 已標好。</p></div></div>
+          <div class="draw-top"><b>我的預測圖</b><button class="btn btn-light btn-sm" type="button" data-clear="Q1_DRAW">清除重畫</button></div>
+          <canvas class="drawing-pad" width="1000" height="460" data-draw="Q1_DRAW" data-axes="pitch-loudness" aria-label="Q1 音高與音量預測繪圖區"></canvas>
+          <label class="text-field">不方便畫圖時，可用文字描述<textarea data-qid="Q1_ALT" rows="2"></textarea></label>
+          <label class="text-field">我這樣預測的理由 <em>必填</em><textarea data-qid="Q1_REASON" rows="3" data-required></textarea></label>
+          <div class="card-actions"><p class="validation" data-validation="1"></p><button class="btn btn-primary" type="button" data-next="1">保留 Q1，開始 Q2</button></div>
+        </article>
+      </section>
+
+      <!-- 2 Q2-Q3 -->
+      <section class="lesson-stage" data-stage="2" hidden>
+        <div class="stage-title"><div><p class="kicker">3–10分鐘｜聽聲音、看圖</p><h2>Q2　聽救護車經過的聲音</h2></div><span class="phase-pill observe">觀察</span></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>先聽原音，再聽經過的聲音</h3>
+            <div class="audio-row"><b>S1 警笛原本的音</b><audio controls preload="none" src="../../media/doppler/s1-siren-700hz.mp3"></audio><small>700 Hz，3 秒</small></div>
+            <div class="audio-row"><b>S2 救護車經過</b><audio controls preload="none" src="../../media/doppler/s2-ambulance-pass.mp3"></audio><small>約 10 秒；約第 4.9 秒最接近你</small></div>
+            <p class="notice">第一次只聽；第二次一邊聽，一邊看右邊的圖。真實警笛會高低音交替，這裡改成單一頻率，比較容易聽出變化。</p>
+          </div>
+          <figure class="figure-card"><img src="../../media/doppler/f2-pitch-loudness.png" alt="上圖為聽到的頻率，約第4.9秒由較高降到較低；下圖為相對音量，在同一時刻最大"><figcaption>上半部：聽到的頻率；下半部：相對音量。依物理模型合成，與 S2 同一時間軸。</figcaption></figure>
+        </div>
+        <article class="question-card">
+          <div class="question-head"><span>Q2</span><div><h3>記錄兩項特徵，並和你的預測比較</h3></div></div>
+          <div class="field-grid">
+            <label class="text-field">特徵① <em>必填</em><textarea data-qid="Q2_F1" rows="2" data-required></textarea></label>
+            <label class="text-field">特徵② <em>必填</em><textarea data-qid="Q2_F2" rows="2" data-required></textarea></label>
+          </div>
+          <fieldset class="choice-grid" data-qid-group="Q2_SAME"><legend>音量最大的時刻，和音高往下掉的時刻，是同一個時刻嗎？</legend>
+            <label><input type="radio" name="Q2_SAME" value="是，大約同時" data-qid="Q2_SAME">是，大約同時</label>
+            <label><input type="radio" name="Q2_SAME" value="不是" data-qid="Q2_SAME">不是</label>
+            <label><input type="radio" name="Q2_SAME" value="看不出來" data-qid="Q2_SAME">看不出來</label>
+          </fieldset>
+          <label class="text-field">和我的預測相同或不同之處<textarea data-qid="Q2_COMPARE" rows="2"></textarea></label>
+        </article>
+        <article class="question-card">
+          <div class="question-head"><span>Q3</span><div><h3>救護車的警笛一直發出同樣的聲音，為什麼經過你身旁時，聽到的音高會突然變低？</h3><p>先寫下你目前的解釋，可以不完整。之後修正時，這一格會保留。</p></div></div>
+          <label class="text-field">初步解釋 <em>必填</em><textarea data-qid="Q3_INITIAL" rows="3" data-required></textarea></label>
+          <div class="card-actions"><p class="validation" data-validation="2"></p><button class="btn btn-primary" type="button" data-next="2">保留 Q2–Q3，開始 Q4</button></div>
+        </article>
+      </section>
+
+      <!-- 3 Q4 -->
+      <section class="lesson-stage" data-stage="3" hidden>
+        <div class="stage-title"><div><p class="kicker">10–24分鐘｜波前圖</p><h2>Q4　聲源移動時，前後方的波前</h2></div><span class="phase-pill explain">設計與形成實驗</span></div>
+        <figure class="figure-card"><img src="../../media/doppler/f3-moving-source.png" alt="(a)聲源靜止、(b)聲源向右移動的波前圖，甲在右側前方，乙在左側後方"><figcaption>自製示意，非比例圖。為了看得清楚，(b)的聲源速度畫成聲速的一半。每一個圓是不同時刻發出的波前，圓心是聲源發出那一刻的位置。</figcaption></figure>
+        <article class="question-card">
+          <div class="question-head"><span>Q4</span><div><h3>比較(a)與(b)：甲、乙兩處相鄰波前的間距，以及聽到的頻率</h3><p>環境無風，聲波在空氣中的速率不變。可用紙本圖與直尺量，或在下方模擬中觀察。</p></div></div>
+          <table class="record-table">
+            <thead><tr><th>位置</th><th>(b)的間距比(a)</th><th>聽到的頻率比聲源原本的</th></tr></thead>
+            <tbody>
+              <tr><th>甲（前方）</th><td><select data-qid="Q4_JIA_GAP" data-required><option value="">選擇</option><option>較短</option><option>相同</option><option>較長</option></select></td><td><select data-qid="Q4_JIA_F" data-required data-check="高"><option value="">選擇</option><option>高</option><option>相同</option><option>低</option></select></td></tr>
+              <tr><th>乙（後方）</th><td><select data-qid="Q4_YI_GAP" data-required><option value="">選擇</option><option>較短</option><option>相同</option><option>較長</option></select></td><td><select data-qid="Q4_YI_F" data-required data-check="低"><option value="">選擇</option><option>高</option><option>相同</option><option>低</option></select></td></tr>
+            </tbody>
+          </table>
+          <label class="text-field">理由（用 v＝fλ 說明） <em>必填</em><textarea data-qid="Q4_REASON" rows="2" data-required></textarea></label>
+          <div class="feedback" data-feedback="3" hidden></div>
+        </article>
+        <details class="sim-details"><summary>開啟波前模擬（教師示範時可跟著操作）</summary><iframe class="sim-frame" src="../supplements/doppler-wavefront-raw.html" title="都卜勒波前模擬" loading="lazy"></iframe></details>
+        <article class="question-card">
+          <div class="question-head"><span>修正</span><div><h3>修正 Q3：用 Q4 的波長與頻率，解釋救護車經過時音高的變化</h3><p>也說明：救護車接近時，為什麼音高大致停在較高的值，而不是越來越高？</p></div></div>
+          <div class="kept-answer"><b>我原本的解釋（Q3）</b><p data-mirror="Q3_INITIAL"></p></div>
+          <label class="text-field">修正後的解釋 <em>必填</em><textarea data-qid="Q3_REVISED" rows="4" data-required></textarea></label>
+          <div class="card-actions"><p class="validation" data-validation="3"></p><button class="btn btn-primary" type="button" data-next="3">保留 Q4，開始 Q5</button></div>
+        </article>
+      </section>
+
+      <!-- 4 Q5 -->
+      <section class="lesson-stage" data-stage="4" hidden>
+        <div class="stage-title"><div><p class="kicker">24–33分鐘｜觀察者移動</p><h2>Q5　喇叭不動，人在動</h2></div><span class="phase-pill explain">設計與形成實驗</span></div>
+        <article class="question-card">
+          <div class="question-head"><span>Q5a</span><div><h3>如果喇叭不動，而是你在走動，聽到的頻率會改變嗎？</h3></div></div>
+          <fieldset class="choice-grid"><legend class="sr-only">我的預測</legend>
+            <label><input type="radio" name="Q5A_PRED" value="會改變" data-qid="Q5A_PRED" data-required>會改變</label>
+            <label><input type="radio" name="Q5A_PRED" value="不會改變" data-qid="Q5A_PRED">不會改變</label>
+            <label><input type="radio" name="Q5A_PRED" value="不確定" data-qid="Q5A_PRED">不確定</label></fieldset>
+          <label class="text-field">在模擬中，我打算記錄哪些資料？ <em>必填</em><textarea data-qid="Q5A_PLAN" rows="2" data-required></textarea></label>
+        </article>
+        <div class="sim-box">
+          <div class="sim-box-head"><b>Q5b　操作都卜勒波前模擬</b><span>聲源速度設為 0、聲源頻率維持每秒 1.5 個波前；觀察者速度依序設為 0、＋0.4（朝聲源）、－0.4（背離聲源），每次等讀數出現後再記錄。可勾選「波前節拍聲」，比較聲源發出的「咚」和觀察者收到的「叮」。</span></div>
+          <iframe class="sim-frame" src="../supplements/doppler-wavefront-raw.html" title="都卜勒波前模擬" loading="lazy"></iframe>
+        </div>
+        <article class="question-card">
+          <div class="question-head"><span>Q5c</span><div><h3>記錄觀察結果</h3><p>「聲源每秒發出」為 1.5 個波前；間距以靜止時的波長為 1。</p></div></div>
+          <table class="record-table">
+            <thead><tr><th>觀察者的運動</th><th>觀察者附近的波前間距</th><th>每秒接收的波前數</th><th>聽到的頻率</th></tr></thead>
+            <tbody>
+              <tr><th>站著不動（0）</th><td><input data-qid="Q5C_0_GAP" inputmode="decimal" data-required data-range="0.9,1.1"></td><td><input data-qid="Q5C_0_N" inputmode="decimal" data-required data-range="1.3,1.7"></td><td><select data-qid="Q5C_0_F" data-required data-check="相同"><option value="">選擇</option><option>較高</option><option>相同</option><option>較低</option></select></td></tr>
+              <tr><th>朝聲源走（＋0.4）</th><td><input data-qid="Q5C_P_GAP" inputmode="decimal" data-required data-range="0.9,1.1"></td><td><input data-qid="Q5C_P_N" inputmode="decimal" data-required data-range="1.8,2.4"></td><td><select data-qid="Q5C_P_F" data-required data-check="較高"><option value="">選擇</option><option>較高</option><option>相同</option><option>較低</option></select></td></tr>
+              <tr><th>背離聲源走（－0.4）</th><td><input data-qid="Q5C_M_GAP" inputmode="decimal" data-required data-range="0.9,1.1"></td><td><input data-qid="Q5C_M_N" inputmode="decimal" data-required data-range="0.7,1.1"></td><td><select data-qid="Q5C_M_F" data-required data-check="較低"><option value="">選擇</option><option>較高</option><option>相同</option><option>較低</option></select></td></tr>
+            </tbody>
+          </table>
+          <div class="feedback" data-feedback="4" hidden></div>
+          <div class="card-actions"><p class="validation" data-validation="4"></p><button class="btn btn-primary" type="button" data-next="4">保留 Q5，開始 Q6</button></div>
+        </article>
+      </section>
+
+      <!-- 5 Q6-Q7 -->
+      <section class="lesson-stage" data-stage="5" hidden>
+        <div class="stage-title"><div><p class="kicker">33–44分鐘｜結論、遷移與查核</p><h2>Q6–Q7　寫結論，再看星系的光</h2></div><span class="phase-pill explain">依據證據結論</span></div>
+        <article class="question-card">
+          <div class="question-head"><span>Q6</span><div><h3>用 Q4 與 Q5 的紀錄，寫出你對都卜勒效應的結論</h3><p>要同時說明「聲源移動」和「觀察者移動」兩種情形，並說明聲源本身發出的頻率有沒有改變。</p></div></div>
+          <label class="text-field">我的結論 <em>必填</em><textarea data-qid="Q6" rows="4" data-required></textarea></label>
+        </article>
+        <article class="question-card">
+          <div class="question-head"><span>Q7a</span><div><h3>判讀甲、乙兩個星系的光譜線</h3><p>上方是實驗室中氫氣的四條吸收譜線，下方是甲、乙兩個星系光譜中的同一組譜線（白色短線為實驗室譜線的位置）。</p></div></div>
+          <figure class="figure-card"><img src="../../media/doppler/f5-spectra.png" alt="實驗室氫的四條吸收譜線，甲星系譜線往長波長移動，乙星系往短波長移動"><figcaption>自製示意，譜線移動量刻意放大；背景顏色只是標出波長範圍。</figcaption></figure>
+          <table class="record-table">
+            <thead><tr><th>星系</th><th>譜線往哪個方向移動</th><th>正在接近或遠離地球</th></tr></thead>
+            <tbody>
+              <tr><th>甲星系</th><td><select data-qid="Q7A_JIA_DIR" data-required data-check="長波長"><option value="">選擇</option><option>長波長</option><option>短波長</option><option>沒有移動</option></select></td><td><select data-qid="Q7A_JIA_MOVE" data-required data-check="遠離"><option value="">選擇</option><option>接近</option><option>遠離</option></select></td></tr>
+              <tr><th>乙星系</th><td><select data-qid="Q7A_YI_DIR" data-required data-check="短波長"><option value="">選擇</option><option>長波長</option><option>短波長</option><option>沒有移動</option></select></td><td><select data-qid="Q7A_YI_MOVE" data-required data-check="接近"><option value="">選擇</option><option>接近</option><option>遠離</option></select></td></tr>
+            </tbody>
+          </table>
+          <div class="feedback" data-feedback="5" hidden></div>
+        </article>
+        <article class="question-card">
+          <div class="question-head"><span>Q7b</span><div><h3>說法卡查核</h3><p>找出一句和你的課堂紀錄不符的說法，寫出修正，並註明依據的是哪一題的紀錄。若老師另外發說法卡，以老師的為準。</p></div></div>
+          <blockquote class="claim-card">「救護車開過來時，因為聲波被車子推著走，傳得比較快，所以音調越來越高，最靠近時最高。遠方的星系發生紅移，意思是星系發出的光變成了紅色，表示那些星系溫度比較低。」</blockquote>
+          <label class="text-field">有問題的說法 <em>必填</em><textarea data-qid="Q7B_CLAIM" rows="2" data-required></textarea></label>
+          <label class="text-field">我的修正 <em>必填</em><textarea data-qid="Q7B_FIX" rows="2" data-required></textarea></label>
+          <label class="text-field">依據（題號） <em>必填</em><input data-qid="Q7B_EVIDENCE" data-required placeholder="例：Q4、Q2"></label>
+          <div class="card-actions"><p class="validation" data-validation="5"></p><button class="btn btn-primary" type="button" data-next="5">保留 Q6–Q7，開始課末四題</button></div>
+        </article>
+      </section>
+
+      <!-- 6 Quiz -->
+      <section class="lesson-stage" data-stage="6" hidden>
+        <div class="stage-title"><div><p class="kicker">44–50分鐘｜獨立完成</p><h2>課末四題單選</h2></div><span class="phase-pill predict">概念檢核</span></div>
+        <form class="quiz" id="quiz">
+          <fieldset class="question-card" data-quiz="1" data-answer="B" data-explain="接近時頻率高於原本且大致不變，經過身旁時下降，駛離時低於原本。(A)把音量變大誤當成音高變高。">
+            <legend><b>1</b> 小明站在路邊。一輛救護車鳴著警笛，沿直線等速駛近、經過他身旁，再駛離。下列哪一項最能描述小明聽到的音高（不是音量）變化？</legend>
+            <label><input type="radio" name="QZ1" value="A" data-qid="QZ1">(A) 駛近的過程音高越來越高，最接近時最高，駛離時越來越低。</label>
+            <label><input type="radio" name="QZ1" value="B" data-qid="QZ1">(B) 駛近時音高比警笛原本的高，經過身旁時明顯下降，駛離時比原本的低。</label>
+            <label><input type="radio" name="QZ1" value="C" data-qid="QZ1">(C) 音高一直不變，只是聲音先越來越大，再越來越小。</label>
+            <label><input type="radio" name="QZ1" value="D" data-qid="QZ1">(D) 駛近時音高比原本的低，駛離時比原本的高。</label>
+            <div class="answer-panel"></div>
+          </fieldset>
+          <fieldset class="question-card" data-quiz="2" data-answer="B" data-explain="波前發出後都以相同聲速擴大，聲源右移使右方波長變短；聲速不變，甲處頻率較高。(A)誤以為聲波被推得比較快。">
+            <legend><b>2</b> 下圖是聲源向右等速移動時，某一瞬間空氣中的波前。甲在聲源前方，乙在聲源後方，兩人都靜止，環境無風。下列敘述何者正確？</legend>
+            <img class="quiz-img" src="../../media/doppler/f3b-moving-source.png" alt="聲源向右移動的波前，甲在右側，乙在左側">
+            <label><input type="radio" name="QZ2" value="A" data-qid="QZ2">(A) 甲處聲波的傳播速率比乙處大。</label>
+            <label><input type="radio" name="QZ2" value="B" data-qid="QZ2">(B) 甲處的波長較短，甲聽到的頻率比乙高。</label>
+            <label><input type="radio" name="QZ2" value="C" data-qid="QZ2">(C) 甲處的波長較短，但兩人聽到的頻率相同，因為聲源發出的頻率沒有改變。</label>
+            <label><input type="radio" name="QZ2" value="D" data-qid="QZ2">(D) 乙處的波長較長，乙聽到的頻率比甲高。</label>
+            <div class="answer-panel"></div>
+          </fieldset>
+          <fieldset class="question-card" data-quiz="3" data-answer="C" data-explain="喇叭不動且無風，波長與聲速都不變；小華迎上前去，每秒遇到的波前變多。(A)(B)誤以為觀察者移動會改變聲源頻率或波長。">
+            <legend><b>3</b> 操場上的喇叭固定不動，持續發出固定頻率的聲音，環境無風。小華騎腳踏車朝喇叭等速前進，聽到的聲音頻率比站著時高。造成這個結果的主要原因是什麼？</legend>
+            <label><input type="radio" name="QZ3" value="A" data-qid="QZ3">(A) 小華的運動使喇叭發出的頻率變高。</label>
+            <label><input type="radio" name="QZ3" value="B" data-qid="QZ3">(B) 小華的運動使空氣中聲波的波長變短。</label>
+            <label><input type="radio" name="QZ3" value="C" data-qid="QZ3">(C) 小華每秒迎面遇到的波前數，比站著時多。</label>
+            <label><input type="radio" name="QZ3" value="D" data-qid="QZ3">(D) 聲波在空氣中的傳播速率變大了。</label>
+            <div class="answer-panel"></div>
+          </fieldset>
+          <fieldset class="question-card" data-quiz="4" data-answer="A" data-explain="同一組氫譜線整體往長波長方向移動，屬於紅移，表示星系正在遠離地球。(C)把紅移誤解為星系變成紅色。">
+            <legend><b>4</b> 下圖上方是實驗室中氫氣的四條吸收譜線，下方是某星系光譜中的同一組譜線（白色短線標出實驗室譜線的位置）。根據此圖，下列推論何者最恰當？</legend>
+            <img class="quiz-img wide" src="../../media/doppler/f5b-redshift.png" alt="實驗室與某星系光譜，星系譜線往長波長移動">
+            <label><input type="radio" name="QZ4" value="A" data-qid="QZ4">(A) 譜線往長波長方向移動，該星系正在遠離地球。</label>
+            <label><input type="radio" name="QZ4" value="B" data-qid="QZ4">(B) 譜線往長波長方向移動，該星系正在接近地球。</label>
+            <label><input type="radio" name="QZ4" value="C" data-qid="QZ4">(C) 該星系的光偏紅色，表示它的溫度比較低。</label>
+            <label><input type="radio" name="QZ4" value="D" data-qid="QZ4">(D) 譜線位置改變，表示該星系含有地球上沒有的元素。</label>
+            <div class="answer-panel"></div>
+          </fieldset>
+          <div class="card-actions"><p class="validation" data-validation="6"></p><span class="quiz-score" id="quiz-score"></span><button class="btn btn-primary" type="submit" id="quiz-submit">提交四題（首次作答會另外保存）</button><button class="btn btn-light" type="button" data-next="6" id="quiz-next" hidden>查看完成與詳解</button></div>
+        </form>
+      </section>
+
+      <!-- 7 Done -->
+      <section class="lesson-stage" data-stage="7" hidden>
+        <div class="stage-hero">
+          <div><p class="kicker">完成</p><h2>互相接近，頻率變高；<br>互相遠離，頻率變低。</h2><p class="lead">聲源本身的頻率沒有改變；改變的是觀察者每秒接收到的波前數。光也一樣：星系遠離時，光譜線往長波長移動。</p></div>
+          <div class="wave-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+        <div class="download-panel panel" style="margin-top:22px">
+          <h3>下載我的紀錄</h3><p>下載後依老師指示上傳或列印。紀錄包含所有回答、預測圖與課末四題的首次作答。</p>
+          <div class="download-actions"><button class="btn btn-primary" type="button" id="download-html">下載紀錄（可列印網頁）</button><button class="btn btn-light" type="button" id="download-json">下載資料檔（JSON）</button></div>
+        </div>
+        <article class="question-card answers">
+          <h3>逐題參考答案與詳解</h3>
+          <p class="notice">開放題沒有唯一答案；請和自己的紀錄比較，看是否用到同樣的證據。</p>
+          <dl>
+            <dt>Q1</dt><dd>預測不計對錯。符合物理結果的畫法：音高在 A 時段是一條高於原本音高的水平線，接近 B 時快速下降，C 時段是一條低於原本音高的水平線；音量由小變大，在 B 時最大，之後變小。</dd>
+            <dt>Q2</dt><dd>特徵①：救護車駛近時，聽到的頻率比 S1 高，而且大致維持不變。特徵②：約第 4.9 秒前後音高快速下降，之後頻率比 S1 低。音量最大與音高下降都在救護車最接近時，但接近過程中音量越來越大，音高卻沒有越來越高。</dd>
+            <dt>Q3</dt><dd>初步解釋可不完整，例如：「救護車往前開，把前面的聲波擠在一起，所以聽起來比較高；開走後聲波被拉開，所以比較低。」</dd>
+            <dt>Q4</dt><dd>(b)甲處間距約為(a)的一半，乙處約為 1.5 倍。聲速不變，由 v＝fλ：甲處波長較短、頻率較高；乙處波長較長、頻率較低。</dd>
+            <dt>修正</dt><dd>救護車往前開，每個波前發出的位置一次比一次靠前，前方波長變短；聲速不變，頻率變高。經過後我在它後方，波長變長、頻率變低。救護車還在遠處時幾乎正對著我開來，波長縮短的程度大致固定，所以音高維持在較高的值；快到身旁時，車子從「朝我開來」很快變成「離我而去」，音高才快速下降。</dd>
+            <dt>Q5c</dt><dd>三種情形的間距都約為 1.00；每秒接收約為 1.5、2.1、0.9 個；頻率依序為相同、較高、較低。</dd>
+            <dt>Q6</dt><dd>波源與觀察者互相接近時，聽到的頻率比波源發出的高；互相遠離時較低。聲源移動時前方波長變短、後方變長；觀察者移動時波長不變，但每秒遇到的波前數改變。兩種情形中，聲源本身的頻率都沒有改變。</dd>
+            <dt>Q7a</dt><dd>甲星系：往長波長移動（紅移），正在遠離。乙星系：往短波長移動（藍移），正在接近。</dd>
+            <dt>Q7b</dt><dd>至少有三處問題：聲波速率由空氣決定，不會因救護車移動而變快（Q4）；接近時音高大致維持在較高的值，經過才下降（Q2）；紅移是譜線往長波長移動，表示星系遠離，不是變成紅色（Q7a）。</dd>
+            <dt>課末</dt><dd>1(B)　2(B)　3(C)　4(A)</dd>
+          </dl>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../../media/ui/student.js"></script>
+</body>
+</html>

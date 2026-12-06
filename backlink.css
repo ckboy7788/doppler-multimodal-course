@@ -1,0 +1,21 @@
+.portal-back {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  color: #f4f0e4 !important;
+  background: rgba(20, 32, 25, .94) !important;
+  border: 1px solid #f0c96f !important;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .24);
+  text-decoration: none !important;
+  font: 700 13px/1.2 "Noto Sans TC", "PingFang TC", sans-serif;
+  backdrop-filter: blur(8px);
+}
+.portal-back:hover { color: #17251f !important; background: #f0c96f !important; }
+.portal-back:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+@media print { .portal-back { display: none !important; } }

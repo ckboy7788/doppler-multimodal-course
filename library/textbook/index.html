@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="高中物理多模態教科書：都卜勒效應，聲源移動、觀察者移動、光的紅移與藍移及應用。">
+  <title>都卜勒效應｜多模態物理教科書</title>
+  <link rel="stylesheet" href="../../media/ui/book.css">
+  <link rel="stylesheet" href="../../media/ui/embed.css"><script src="../../media/ui/lucide.min.js" defer></script><script src="../../media/ui/embed.js" defer></script>
+  <link rel="stylesheet" href="../../media/ui/textbook-forest.css"><script src="../../media/ui/textbook-forest.js" defer></script>
+  <style>
+    .audio-pair{display:grid;gap:8px;padding:10px 12px;background:#fff}
+    .audio-pair label{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:10px;font:800 .8rem/1.3 ui-sans-serif,system-ui,sans-serif;color:#0d625e}
+    .audio-pair audio{width:100%}
+    .sim-link{display:inline-block;margin:8px 12px 12px;padding:8px 14px;border-radius:6px;background:#0e6b64;color:#fff!important;font:800 .82rem ui-sans-serif,system-ui,sans-serif;text-decoration:none}
+    .multimodal-figure img{display:block;width:100%;height:auto;background:#fff}
+    .cover-physics svg{background:#0a1611;border-radius:8px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#book-main">跳到正文</a>
+  <header class="book-header">
+    <div class="book-brand"><span>高中物理</span><b>都卜勒效應</b></div>
+    <nav class="chapter-tabs" aria-label="全冊章節">
+      <button type="button" data-page-go="0" data-page-end="0" data-short="封">封面</button><button type="button" data-page-go="1" data-page-end="4" data-short="一">一　聲波的都卜勒效應</button><button type="button" data-page-go="5" data-page-end="6" data-short="二">二　光的都卜勒效應與應用</button><button type="button" data-page-go="7" data-page-end="7" data-short="源">資料來源</button></nav>
+    <div class="header-actions"><button id="fullscreen-book" type="button">全螢幕閱讀</button></div>
+  </header>
+  <main id="book-main" tabindex="-1">
+
+    <section class="book-page cover-page is-active" data-page="0" data-short="封面" aria-label="都卜勒效應封面">
+      <img class="cover-background" src="../../og.png" alt="聲源移動時前方波前密集、後方稀疏的示意圖">
+      <div class="cover-content">
+        <p class="cover-subject">高中物理・多模態教科書</p>
+        <h1>都卜勒效應</h1>
+        <p class="cover-deck">聲與光的頻率，為什麼會隨運動改變？</p>
+        <div class="cover-rule"></div>
+        <ol class="cover-sections">
+          <li><b>01</b>救護車的音高</li><li><b>02</b>聲源移動與觀察者移動</li><li><b>03</b>光的紅移與藍移</li><li><b>04</b>生活與科技應用</li></ol>
+      </div>
+      <div class="cover-physics" aria-label="本章物理現象定性圖解">
+        <article>
+          <span>聲源移動</span>
+          <svg viewBox="0 0 180 76" role="img" aria-label="聲源向右移動，前方波前密集、後方稀疏">
+            <g fill="none" stroke="#f0c96f" stroke-width="1.4">
+              <circle cx="70" cy="38" r="34" opacity=".45"/><circle cx="82" cy="38" r="26" opacity=".6"/><circle cx="94" cy="38" r="18" opacity=".8"/><circle cx="106" cy="38" r="10"/></g>
+            <circle cx="114" cy="38" r="3.5" fill="#ef6f53"/><path d="M120 38h18" stroke="#ef6f53" stroke-width="2.5"/><path d="M138 38l-6-4v8z" fill="#ef6f53"/>
+          </svg>
+          <p>聲源向右移動，前方波前擠在一起，後方拉開。</p>
+        </article>
+        <article>
+          <span>救護車經過</span>
+          <svg viewBox="0 0 180 76" role="img" aria-label="頻率先維持較高，經過時下降，之後維持較低">
+            <path d="M10 38H170" stroke="#5f7a70" stroke-dasharray="3 3"/>
+            <path d="M10 18H76C88 18 92 58 104 58H170" fill="none" stroke="#ef6f53" stroke-width="2.5"/>
+          </svg>
+          <p>聽到的頻率：接近時較高，經過時下降，遠離時較低。</p>
+        </article>
+        <article>
+          <span>星系紅移</span>
+          <svg viewBox="0 0 180 76" role="img" aria-label="光譜線往長波長方向移動">
+            <defs><linearGradient id="spec" x1="0" x2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset=".3" stop-color="#2fa6e8"/><stop offset=".5" stop-color="#43d17a"/><stop offset=".7" stop-color="#f3d23b"/><stop offset="1" stop-color="#e2402c"/></linearGradient></defs>
+            <rect x="10" y="14" width="160" height="18" fill="url(#spec)"/><rect x="10" y="44" width="160" height="18" fill="url(#spec)"/>
+            <g stroke="#000" stroke-width="3"><path d="M30 14v18M62 14v18M104 14v18M150 14v18M38 44v18M70 44v18M112 44v18M158 44v18"/></g>
+          </svg>
+          <p>同一組譜線整體往長波長方向移動，表示光源遠離。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="book-page section-page section-start" data-page="1" data-short="救護車的音高" hidden>
+      <div class="page-number">01</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">一　聲波的都卜勒效應</p>
+        <h1>救護車經過時，音高為什麼會改變？</h1>
+        <p class="chapter-deck">站在路邊聽救護車開過去，警笛的音高會在經過身旁時突然往下掉。警笛並沒有換音，變的是救護車與你之間的運動。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2><span>1</span>一個熟悉的現象</h2>
+          <p>救護車從遠處開過來時，警笛聽起來比較尖；經過身旁的那一刻，音高突然降下來；開遠之後，聽起來比較低沉。如果救護車停在路邊鳴笛，不論你站在哪裡，聽到的音高都一樣。</p>
+          <p>像這樣，因為<strong>波源或觀察者在運動</strong>，使觀察到的頻率和波源發出的頻率不同的現象，稱為<strong>都卜勒效應</strong>。這個名稱來自十九世紀奧地利物理學家都卜勒。</p>
+          <h2><span>2</span>音高與音量要分開看</h2>
+          <p>聽到的<strong>音高</strong>由頻率決定，聲音的<strong>大小</strong>則主要和距離有關。救護車越來越近，聲音越來越大，這是音量的變化；但接近的這段時間，音高大致停在比原本高的位置，並不是越靠近越高。救護車快到你身旁時，音高才明顯往下降。</p>
+          <aside class="socratic-note"><span>先停一下</span><p>如果把「越來越大聲」和「越來越高」混在一起，會怎麼描述救護車經過時的聲音？聽聲音檔時，試著把兩者分開。</p></aside>
+        </article>
+        <figure class="multimodal-figure">
+          <div class="figure-label">聲音與圖</div>
+          <img src="../../media/doppler/f2-pitch-loudness.png" alt="上圖為聽到的頻率，約在第4.9秒由約744赫茲降到約661赫茲；下圖為相對音量，在同一時刻最大">
+          <div class="audio-pair">
+            <label>S1 警笛原本的音<audio controls preload="none" src="../../media/doppler/s1-siren-700hz.mp3"></audio></label>
+            <label>S2 救護車經過<audio controls preload="none" src="../../media/doppler/s2-ambulance-pass.mp3"></audio></label>
+          </div>
+          <figcaption><b>圖 1-1　救護車經過時的頻率與音量。</b>S2聲音檔與本圖依同一物理模型合成：警笛為700 Hz單一頻率，車速每秒20公尺，行車路線距離聽者6公尺。真實警笛會高低音交替，這裡改成單一頻率，比較容易聽出變化。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page section-page" data-page="2" data-short="聲源移動" hidden>
+      <div class="page-number">02</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">一　聲波的都卜勒效應</p>
+        <h1>聲源移動：前方的波前被擠近</h1>
+        <p class="chapter-deck">聲源每振動一次就發出一個波前。波前一離開，就以空氣中的聲速向外擴大，與聲源之後怎麼移動無關。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2><span>1</span>波前從哪裡出發</h2>
+          <p>救護車往前開，下一個波前發出的地點比上一個更靠前。每一圈波前的圓心，就是聲源發出那一刻所在的位置；圓心一個一個往前移，所以車子前方相鄰波前的間距縮小，後方的間距拉大。</p>
+          <h2><span>2</span>波速不變，波長改變</h2>
+          <p>同一介質中聲速固定，由 v＝fλ 可知：前方波長變短，前方的人聽到的頻率比警笛原本的頻率高；後方波長變長，後方的人聽到的頻率比較低。</p>
+          <p>要注意：聲源移動並<strong>不會</strong>讓聲波在前方傳得比較快。每一圈擴大的速率都一樣，改變的只是圓心的位置。</p>
+          <aside class="socratic-note coral"><span>想一想</span><p>如果聲波真的在前方傳得比較快，最外圈的圓會長成什麼樣子？圖上是這樣嗎？</p></aside>
+        </article>
+        <figure class="multimodal-figure">
+          <div class="figure-label">波前圖</div>
+          <img src="../../media/doppler/f3-moving-source.png" alt="(a)聲源靜止時波前為等間距同心圓；(b)聲源向右移動時，右側甲處波前密集、左側乙處稀疏">
+          <a class="sim-link" href="../supplements/doppler-wavefront.html">開啟都卜勒波前模擬 →</a>
+          <figcaption><b>圖 1-2　聲源靜止與聲源移動的波前。</b>非比例圖；為了看得清楚，(b)的聲源速度畫成聲速的一半，實際救護車比聲速慢得多。(b)中甲處（前方）間距約為(a)的一半，乙處（後方）約為1.5倍。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page section-page" data-page="3" data-short="觀察者移動" hidden>
+      <div class="page-number">03</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">一　聲波的都卜勒效應</p>
+        <h1>觀察者移動：每秒遇到的波前數改變</h1>
+        <p class="chapter-deck">都卜勒效應不一定要聲源在動。聲源不動、聽的人在動，聽到的頻率一樣會改變。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2><span>1</span>喇叭不動，人在動</h2>
+          <p>操場上的喇叭固定不動，空氣中的波前是一圈圈等間距的同心圓。你站著不動時，每秒經過耳朵的波前數，就等於喇叭每秒發出的波前數。</p>
+          <p>你朝喇叭走過去時，波前往你這邊傳，你也迎上前去，所以每秒碰到的波前比較多，聽到的頻率比較高；背離喇叭走時，每秒碰到的波前比較少，頻率比較低。</p>
+          <h2><span>2</span>波長沒有變</h2>
+          <p>這時空氣中的<strong>波長沒有改變</strong>，改變的是聲波相對於你的速率。頻率可以想成「觀察者每秒接收到的波前數」。</p>
+          <aside class="socratic-note"><span>生活例子</span><p>走過固定間距的斑馬線，走得越快，每秒踩過的白線越多，但白線的間距沒有變。</p></aside>
+        </article>
+        <figure class="multimodal-figure">
+          <div class="figure-label">示意圖</div>
+          <img src="../../media/doppler/f4-moving-observer.png" alt="喇叭靜止，波前為同心圓；丙朝喇叭走，丁背離喇叭走，戊站著不動">
+          <a class="sim-link" href="../supplements/doppler-wavefront.html">在模擬中讓觀察者移動 →</a>
+          <figcaption><b>圖 1-3　聲源靜止、觀察者移動。</b>丙朝喇叭走、丁背離喇叭走、戊站著不動。三人所在處的波前間距相同，不同的是單位時間內越過他們的波前個數。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page section-page" data-page="4" data-short="整理與例題" hidden>
+      <div class="page-number">04</div>
+      <header class="chapter-head"><p class="chapter-kicker">一　聲波的都卜勒效應</p><h1>整理聲波的都卜勒效應</h1></header>
+      <div class="closing-grid">
+        <article class="closing-prose">
+          <h2>兩種情形，一個規則</h2>
+          <table class="compare-table"><thead><tr><th>比較項目</th><th>聲源移動</th><th>觀察者移動</th></tr></thead><tbody><tr><td>空氣中的波長</td><td>前方變短、後方變長</td><td>不變</td></tr><tr><td>聲波在空氣中的速率</td><td>不變</td><td>不變</td></tr><tr><td>聽到的頻率</td><td>前方較高、後方較低</td><td>朝聲源走較高、背離較低</td></tr><tr><td>共同點</td><td colspan="2">互相接近，頻率變高；互相遠離，頻率變低。聲源本身的頻率沒有改變。</td></tr></tbody></table>
+          <p class="closing-paragraph"><b>本節小結：</b>救護車上的醫護人員和警笛一起移動，兩者沒有相對運動，所以聽到的是警笛原本的頻率。站在路邊的人和救護車之間有相對運動，才會聽到音高改變。本課只作定性判斷，不推導頻率公式。</p>
+        </article>
+        <section class="exam-box" aria-labelledby="s1-exam-title">
+          <div class="exam-head"><p>代表性課本試題</p><h2 id="s1-exam-title">概念檢核</h2><span>共 2 題</span></div>
+          <form class="exam-form" id="s1-exam-form">
+            <fieldset data-question="q1" data-answer="b" data-explain="正確答案為 B。觀察者朝聲源移動，每秒遇到的波前變多，頻率較高；喇叭的頻率與空氣中的波長都沒有改變。">
+              <legend><b>1</b> 操場上的喇叭固定不動，環境無風。小華騎腳踏車朝喇叭前進，聽到的聲音頻率比站著時高，主要原因是什麼？</legend>
+              <label><input type="radio" name="q1" value="a">喇叭發出的頻率變高</label>
+              <label><input type="radio" name="q1" value="b">小華每秒遇到的波前數變多</label>
+              <label><input type="radio" name="q1" value="c">空氣中聲波的波長變短</label>
+              <label><input type="radio" name="q1" value="d">聲波在空氣中的速率變大</label>
+              <div class="answer-panel" aria-live="polite"></div>
+            </fieldset>
+            <fieldset data-question="q2" data-answer="c" data-explain="正確答案為 C。醫護人員與警笛一起移動，沒有相對運動，聽到的頻率與原本相同。">
+              <legend><b>2</b> 救護車鳴著警笛行駛，坐在車上的醫護人員聽到的警笛頻率，和警笛原本的頻率相比如何？</legend>
+              <label><input type="radio" name="q2" value="a">較高</label>
+              <label><input type="radio" name="q2" value="b">較低</label>
+              <label><input type="radio" name="q2" value="c">相同</label>
+              <label><input type="radio" name="q2" value="d">先較高，再較低</label>
+              <div class="answer-panel" aria-live="polite"></div>
+            </fieldset>
+            <button class="check-answers" type="submit">檢查答案</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="book-page section-page section-start" data-page="5" data-short="光的都卜勒效應" hidden>
+      <div class="page-number">05</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">二　光的都卜勒效應與應用</p>
+        <h1>光的都卜勒效應：紅移與藍移</h1>
+        <p class="chapter-deck">光是電磁波，同樣有都卜勒效應。光速非常大，一般物體運動造成的變化極小，眼睛看不出顏色不同，要比較光譜線的位置才看得出來。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2><span>1</span>光譜線是元素的指紋</h2>
+          <p>星體的光經過分光後，會出現許多細細的暗線，稱為吸收譜線。每一組譜線對應特定的元素，它們的波長可以在實驗室裡測得很精確。</p>
+          <h2><span>2</span>比較同一組譜線</h2>
+          <p>把星體光譜和實驗室光譜中的同一組譜線相比，若整組往長波長方向移動，表示星體正在遠離我們，稱為<strong>紅移</strong>；若往短波長方向移動，表示星體正在接近，稱為<strong>藍移</strong>。</p>
+          <p>紅移是指<strong>譜線位置</strong>往長波長移動，不是星體「變成紅色」；判斷時要比較同一組譜線，不能只看整體顏色。</p>
+          <h2><span>3</span>宇宙正在膨脹</h2>
+          <p>二十世紀初，天文學家發現遠方星系的光譜普遍有紅移，而且越遠的星系紅移越大，這是「宇宙正在膨脹」的重要證據。遙遠星系的紅移嚴格來說主要來自宇宙膨脹，高中先以都卜勒效應作入門說明。</p>
+        </article>
+        <figure class="multimodal-figure">
+          <div class="figure-label">光譜比較</div>
+          <img src="../../media/doppler/f5-spectra.png" alt="實驗室氫的四條吸收譜線；甲星系譜線往長波長移動，乙星系往短波長移動">
+          <figcaption><b>圖 2-1　實驗室與星系的光譜線比較。</b>白色短線標出實驗室氫譜線的位置；譜線移動量刻意放大。甲星系的四條暗線都往長波長移（紅移，遠離），乙星系往短波長移（藍移，接近）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page section-page" data-page="6" data-short="生活與科技應用" hidden>
+      <div class="page-number">06</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">二　光的都卜勒效應與應用</p>
+        <h1>生活與科技中的都卜勒效應</h1>
+        <p class="chapter-deck">發出一個波，讓它碰到移動的物體再反射回來，比較反射波與原本的頻率，就能知道物體正在接近或遠離。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2><span>1</span>測速雷達</h2>
+          <p>警察的測速槍向汽車發出電磁波，再接收被汽車反射回來的電磁波。汽車接近時，反射回來的頻率比發出時高；汽車遠離時則較低。頻率變化越大，車速越快。</p>
+          <h2><span>2</span>都卜勒超音波</h2>
+          <p>醫院的都卜勒超音波由探頭發出超音波，被血液中的血球反射回探頭。從反射波的頻率變高或變低，可以判斷血液流向或流離探頭，以及流得快慢。</p>
+          <h2><span>3</span>氣象雷達</h2>
+          <p>氣象雷達利用雨滴反射回來的電波，判斷雨滴是朝雷達接近還是遠離，用來觀察颱風與降雨系統內部的風場。</p>
+          <aside class="socratic-note"><span>分兩段看</span><p>反射波要分兩段想：發射器到移動的物體，物體再到接收器。物體接近時，兩段都讓頻率變高。</p></aside>
+        </article>
+        <figure class="multimodal-figure">
+          <div class="figure-label">原理示意</div>
+          <svg viewBox="0 0 520 240" role="img" aria-label="測速槍發出波，被接近的汽車反射，反射波的波長較短、頻率較高" style="display:block;width:100%;height:auto;background:#fff">
+            <rect x="20" y="96" width="70" height="40" rx="6" fill="#0e6b64"/><rect x="40" y="136" width="18" height="40" rx="3" fill="#0e6b64"/><text x="55" y="122" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">測速槍</text>
+            <g fill="none" stroke="#2c6fb6" stroke-width="2.5"><path d="M110 92q8 24 0 48M140 92q8 24 0 48M170 92q8 24 0 48M200 92q8 24 0 48M230 92q8 24 0 48"/></g>
+            <text x="170" y="80" text-anchor="middle" font-size="13" fill="#2c6fb6">發出的波</text>
+            <g fill="none" stroke="#c0392b" stroke-width="2.5"><path d="M300 150q-8 24 0 48M280 150q-8 24 0 48M260 150q-8 24 0 48M240 150q-8 24 0 48M220 150q-8 24 0 48M200 150q-8 24 0 48"/></g>
+            <text x="250" y="222" text-anchor="middle" font-size="13" fill="#c0392b">反射回來的波（間距較短）</text>
+            <rect x="350" y="110" width="140" height="44" rx="10" fill="#f0c96f"/><rect x="380" y="88" width="80" height="26" rx="8" fill="#f0c96f"/><circle cx="380" cy="156" r="12" fill="#333"/><circle cx="460" cy="156" r="12" fill="#333"/>
+            <path d="M345 70h-40" stroke="#333" stroke-width="3"/><path d="M305 70l10-6v12z" fill="#333"/><text x="330" y="60" text-anchor="middle" font-size="13" fill="#333">汽車接近</text>
+          </svg>
+          <figcaption><b>圖 2-2　測速雷達示意。</b>汽車朝測速槍接近，反射回來的波間距較短、頻率較高。示意圖，非比例；實際使用的電磁波肉眼看不見。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page references-page" data-page="7" data-short="資料來源與授權" hidden>
+      <div class="page-number">07</div>
+      <header class="chapter-head"><p class="chapter-kicker">全冊集中列示</p><h1>資料來源與授權</h1><p class="chapter-deck">本教材的中文課文、示意圖、互動模擬與聲音檔皆為自行撰寫或製作；外部資源只以連結引用，不重製內容。</p></header>
+      <div class="reference-grid">
+        <section><h2>課程依據</h2><ol>
+          <li><b>課綱：</b>十二年國教自然科學領域課程綱要，物理部定必修 PKa-Ⅴc-2「定性介紹都卜勒效應及其應用」；學習內容說明為簡介聲與光的都卜勒效應，不推導數學公式。</li>
+          <li><b>相關內容：</b>PKa-Ⅴc-1 波速、頻率、波長的數學關係；Ka-Ⅳ-1、Ka-Ⅳ-5、Ka-Ⅳ-10。</li>
+          <li><b>課本：</b>龍騰文化《物理（全）》第4章 4-5 都卜勒效應（僅供對照，未重製內容）。</li>
+        </ol></section>
+        <section><h2>自製素材</h2><ol>
+          <li>救護車情境圖、頻率與音量時間圖、波前圖、觀察者移動示意、光譜線比較圖：以 Python 程式繪製。頻率與音量時間圖依物理模型計算。</li>
+          <li>S1、S2聲音檔：依物理模型合成的單一頻率聲音，不是錄音。</li>
+          <li>都卜勒波前模擬：單一 HTML 檔，可離線開啟；節拍聲由瀏覽器即時合成。</li>
+          <li>測速雷達示意圖：以網頁向量圖繪製。</li>
+        </ol></section>
+        <section><h2>延伸資源（僅連結）</h2><ol>
+          <li>科技大觀園，<a href="https://scitechvista.nat.gov.tw/c/sg5O.htm" target="_blank" rel="noopener">風雨生信心：系集預報、無人飛機、蝴蝶效應、都卜勒效應</a>。</li>
+          <li>均一教育平台，<a href="https://www.junyiacademy.org/junyi-science/science-high/main-seni-phy/senior-high-physics-book0/main-seni-ph-re/main-seni-ph-re-4/v/cvK8HZjNStI" target="_blank" rel="noopener">【學測物理】104 多選28：電磁波的都卜勒效應</a>。</li>
+          <li>光與物質小站，<a href="https://web.mit.edu/yenjie/www/lm/Space/q12.htm" target="_blank" rel="noopener">如何知道我們的宇宙正在膨脹呢？</a></li>
+          <li>The Physics Classroom，<a href="https://www.physicsclassroom.com/class/waves/Lesson-3/The-Doppler-Effect" target="_blank" rel="noopener">The Doppler Effect</a>。</li>
+        </ol></section>
+      </div>
+    </section>
+  </main>
+  <footer class="book-footer"><button type="button" id="book-prev">上一頁</button><div><span id="page-status">封面</span><i><b id="page-progress"></b></i></div><button type="button" id="book-next">下一頁</button></footer>
+  <script src="../../media/ui/book.js"></script>
+</body>
+</html>

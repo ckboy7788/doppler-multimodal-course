@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1727">
+  <title>第1節課｜教師同步投影版</title>
+  <style>
+    :root{--navy:#0b1727;--green:#123f3b;--teal:#167c78;--teal-soft:#dcefeb;--coral:#e16f50;--gold:#c98c2f;--paper:#f5f2ea;--ink:#182a2d;--muted:#63736f;--line:#c9d7d2;--header:76px;--footer:96px;--rail:230px}
+    *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}button,a{font:inherit}
+    .projection-header{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 24px;background:var(--green);color:#fff;border-bottom:4px solid var(--coral)}
+    .brand p,.brand h1{margin:0}.brand p{font-size:.72rem;color:#9bd5cf;font-weight:850;letter-spacing:.08em}.brand h1{font:800 1.2rem/1.2 ui-serif,"Songti TC","Noto Serif TC",serif}
+    .teacher-tools{display:flex;align-items:center;gap:7px}.tool-button,.teacher-tools output{border:1px solid #ffffff35;background:#ffffff0d;color:#fff;border-radius:7px;padding:8px 11px;text-decoration:none;font-weight:800;font-size:.78rem;cursor:pointer}.teacher-tools output{min-width:70px;text-align:center;color:#a7e1d9}
+    .projection-shell{height:calc(100vh - var(--header) - var(--footer));display:grid;grid-template-columns:var(--rail) 1fr}
+    .slide-rail{background:var(--navy);color:#fff;padding:12px 10px;overflow:auto}.rail-label{margin:2px 8px 9px;color:#8ccfc7;font-size:.68rem;font-weight:900;letter-spacing:.1em}
+    .slide-rail ol{list-style:none;margin:0;padding:0}.slide-rail button{width:100%;display:flex;gap:9px;align-items:center;border:0;background:transparent;color:#d8e6e3;border-radius:8px;padding:7px 8px;text-align:left;cursor:pointer;font-size:.8rem}
+    .slide-rail button span{font:900 .7rem ui-monospace,monospace;color:#8ccfc7}.slide-rail li.is-active button{background:#ffffff16;box-shadow:inset 3px 0 0 var(--coral);color:#fff}
+    .stage{overflow:auto;padding:26px clamp(22px,4vw,60px)}
+    .slide{display:none;max-width:1250px;margin:auto}.slide.is-active{display:block;animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+    .slide .time{color:var(--coral);font-weight:900;font-size:.85rem;letter-spacing:.06em}
+    .slide h2{margin:4px 0 18px;font:800 clamp(1.8rem,3.4vw,2.9rem)/1.2 ui-serif,"Songti TC","Noto Serif TC",serif;color:var(--green)}
+    .lead{font-size:1.35rem;line-height:1.6;margin:0 0 18px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px #0d373209}
+    .card h3{margin:0 0 8px;color:var(--teal)}.card p,.card li{font-size:1.12rem;line-height:1.6}
+    .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.flow b{display:block;color:var(--teal)}.flow small{color:var(--coral);font-weight:900}
+    img.fig{display:block;width:100%;max-height:58vh;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+    audio{width:100%;margin:8px 0 14px}
+    .ask{font:800 1.5rem/1.5 ui-serif,"Songti TC","Noto Serif TC",serif;padding:16px 20px;border-left:6px solid var(--coral);background:#fbe8e1;border-radius:0 12px 12px 0;margin:0 0 16px}
+    table{width:100%;border-collapse:collapse;font-size:1.1rem;background:#fff}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}thead th{background:var(--green);color:#fff}
+    iframe.sim{width:100%;height:64vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .quiz-list li{margin:8px 0;font-size:1.12rem}
+    .projection-footer{height:var(--footer);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:10px 24px;background:#fff;border-top:1px solid var(--line)}
+    .note-box{font-size:.92rem;color:var(--muted);max-height:76px;overflow:auto}.note-box b{color:var(--teal)}.note-box p{margin:2px 0}
+    .note-box .hint{display:none;color:#7b392e}.show-hint .note-box .hint{display:block}
+    .nav-buttons{display:flex;gap:8px}.nav-buttons button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;font-weight:850;cursor:pointer}.nav-buttons .primary{background:var(--green);color:#fff;border-color:var(--green)}
+  </style>
+  <link rel="stylesheet" href="../../media/ui/embed.css"><script src="../../media/ui/lucide.min.js" defer></script><script src="../../media/ui/embed.js" defer></script>
+</head>
+<body>
+  <header class="projection-header">
+    <div class="brand"><p>第1節50分鐘｜都卜勒效應單循環案例</p><h1>都卜勒效應　教師同步投影</h1></div>
+    <div class="teacher-tools"><a class="tool-button" href="student.html">開啟學生網頁</a><button class="tool-button" id="timer-toggle" type="button">開始計時</button><output id="timer">00:00</output><button class="tool-button" id="fs" type="button">全螢幕</button></div>
+  </header>
+  <div class="projection-shell">
+    <nav class="slide-rail" aria-label="投影頁"><p class="rail-label">50分鐘同步引導</p><ol id="rail"></ol></nav>
+    <main class="stage" id="stage">
+
+      <section class="slide" data-title="課程任務" data-note="<b>學生現在做什麼</b><p>寫上課資料，開啟學生網頁或拿出紙本學習單。</p><p class='hint'>提醒：準備喇叭或耳機；先不要說出答案或「都卜勒」以外的提示。</p>">
+        <p class="time">1節50分鐘</p><h2>救護車經過時，音高為什麼會改變？</h2>
+        <div class="flow">
+          <div><small>0–3分</small><b>Q1 預測</b>畫出音高與音量的預測</div>
+          <div><small>3–10分</small><b>Q2–Q3 聽與看</b>S1、S2與時間圖；初步解釋</div>
+          <div><small>10–24分</small><b>Q4 波前圖</b>量間距，用 v＝fλ 判斷；修正Q3</div>
+          <div><small>24–33分</small><b>Q5 觀察者移動</b>模擬記錄每秒接收的波前數</div>
+          <div><small>33–44分</small><b>Q6–Q7</b>結論、光譜判讀、說法卡查核</div>
+          <div><small>44–50分</small><b>課末四題</b>獨立作答</div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Q1 預測" data-note="<b>學生現在做什麼</b><p>在學習單或網頁畫出音高與音量的預測，寫理由。</p><p class='hint'>許多學生會畫「越近越高」，先記下不急著糾正；預測不計對錯。</p>">
+        <p class="time">0–3分鐘｜先保留想法</p><h2>Q1　預測救護車經過時聽到的聲音</h2>
+        <div class="grid2"><img class="fig" src="../../media/doppler/f1-ambulance.png" alt="救護車A駛近、B經過、C駛離"><div class="card"><p class="ask">上半部畫「音高」，下半部畫「音量」。</p><p>橫軸是時間，標出 A 駛近、B 經過、C 駛離。寫下你這樣畫的理由。</p></div></div>
+      </section>
+
+      <section class="slide" data-title="Q2 聽聲音" data-note="<b>學生現在做什麼</b><p>聽 S1，再聽 S2 兩次；第二次對照時間圖，記錄兩項特徵。</p><p class='hint'>第二次播放時，用手指沿時間軸移動，在第 4.9 秒停一下。問：音量最大和音高下降是同一時刻嗎？接近時音高有一直升高嗎？</p>">
+        <p class="time">3–5分鐘｜觀察</p><h2>Q2　聽救護車經過的聲音</h2>
+        <div class="grid2"><div class="card"><h3>S1　警笛原本的音（700 Hz）</h3><audio controls preload="none" src="../../media/doppler/s1-siren-700hz.mp3"></audio><h3>S2　救護車經過（單一頻率）</h3><audio controls preload="none" src="../../media/doppler/s2-ambulance-pass.mp3"></audio><p>第一次只聽；第二次邊聽邊看右圖。</p></div><img class="fig" src="../../media/doppler/f2-pitch-loudness.png" alt="頻率與音量時間圖"></div>
+      </section>
+
+      <section class="slide" data-title="Q3 初步解釋" data-note="<b>學生現在做什麼</b><p>寫下初步解釋，可以畫圖。</p><p class='hint'>追問：警笛本身有沒有換音？如果救護車停在路邊鳴笛，你還會聽到音高掉下來嗎？</p>">
+        <p class="time">5–10分鐘｜提出可驗證的觀點</p><h2>Q3　為什麼音高會突然變低？</h2>
+        <p class="ask">救護車的警笛一直發出同樣的聲音，為什麼經過你身旁時，聽到的音高會突然變低？</p>
+        <div class="card"><p>先寫下你目前的解釋，可以不完整；之後修正時保留原答。</p></div>
+      </section>
+
+      <section class="slide" data-title="Q4 波前圖" data-note="<b>學生現在做什麼</b><p>量甲、乙兩處相鄰波前的間距，判斷頻率高低。</p><p class='hint'>先說明每個圓是不同時刻、從不同位置發出的波前。預期：甲處約為(a)的一半，乙處約1.5倍；聲速不變。</p>">
+        <p class="time">10–20分鐘｜設計與形成實驗</p><h2>Q4　聲源移動時，前後方的波前</h2>
+        <img class="fig" src="../../media/doppler/f3-moving-source.png" alt="聲源靜止與移動的波前圖">
+      </section>
+
+      <section class="slide" data-title="Q4 模擬示範" data-note="<b>教師操作</b><p>聲源速度設 ＋0.4，勾選「波前節拍聲」。</p><p class='hint'>讓學生先只聽「咚」，再加開「叮」：叮比咚快。若有學生說波傳得比較快，請他看最外圈擴大的速率。</p>">
+        <p class="time">10–20分鐘｜模擬示範</p><h2>聽見「咚」與「叮」的快慢</h2>
+        <iframe class="sim" src="../supplements/doppler-wavefront-raw.html" title="都卜勒波前模擬" loading="lazy"></iframe>
+      </section>
+
+      <section class="slide" data-title="Q3 修正" data-note="<b>學生現在做什麼</b><p>用 Q4 修正 Q3，另一色筆，不擦原答。</p><p class='hint'>若學生仍說「越近越高」，回 Q2 圖的上半部。遠處時車子幾乎正對著聽者，波長縮短的程度大致固定。</p>">
+        <p class="time">20–24分鐘｜分析資料與形成解釋</p><h2>修正 Q3</h2>
+        <p class="ask">用波長與頻率解釋音高變化。救護車接近時，為什麼音高大致停在較高的值，而不是越來越高？</p>
+      </section>
+
+      <section class="slide" data-title="Q5 觀察者移動" data-note="<b>學生現在做什麼</b><p>寫預測，再操作模擬：聲源速度0，觀察者 0、＋0.4、－0.4。</p><p class='hint'>預期：間距都約 1.00；每秒接收約 1.5、2.1、0.9。學生說「波長變短」時，指向間距讀數。無電腦改做紙條計數活動。</p>">
+        <p class="time">24–33分鐘｜設計與形成實驗</p><h2>Q5　喇叭不動，人在動</h2>
+        <div class="grid2"><iframe class="sim" src="../supplements/doppler-wavefront-raw.html" title="都卜勒波前模擬" loading="lazy"></iframe>
+          <table><thead><tr><th>觀察者</th><th>間距</th><th>每秒接收</th><th>頻率</th></tr></thead><tbody><tr><th>站著不動</th><td></td><td></td><td></td></tr><tr><th>朝聲源走</th><td></td><td></td><td></td></tr><tr><th>背離聲源走</th><td></td><td></td><td></td></tr></tbody></table></div>
+      </section>
+
+      <section class="slide" data-title="Q6 結論" data-note="<b>學生現在做什麼</b><p>用 Q4、Q5 寫結論。</p><p class='hint'>要包含：聲源移動與觀察者移動兩種情形、互相接近頻率高、互相遠離頻率低、聲源本身頻率不變。</p>">
+        <p class="time">33–38分鐘｜依據證據結論</p><h2>Q6　寫出你的結論</h2>
+        <p class="ask">同時說明「聲源移動」和「觀察者移動」，並說明聲源本身發出的頻率有沒有改變。</p>
+      </section>
+
+      <section class="slide" data-title="Q7a 光譜" data-note="<b>學生現在做什麼</b><p>判讀甲、乙星系的譜線移動。</p><p class='hint'>說明譜線像元素的指紋；比較黑色暗線與白色短線。甲：長波長、遠離（紅移）；乙：短波長、接近（藍移）。</p>">
+        <p class="time">38–41分鐘｜遷移</p><h2>Q7a　星系的光也有都卜勒效應</h2>
+        <img class="fig" src="../../media/doppler/f5-spectra.png" alt="實驗室與甲乙星系的光譜線">
+      </section>
+
+      <section class="slide" data-title="Q7b 說法卡" data-note="<b>學生現在做什麼</b><p>找出一句有問題的說法，寫修正與依據題號。</p><p class='hint'>至少三處問題：聲速不會被推快（Q4）；接近時音高不是越來越高（Q2）；紅移不是變紅色（Q7a）。</p>">
+        <p class="time">41–44分鐘｜查核</p><h2>Q7b　這段說法哪裡有問題？</h2>
+        <p class="ask">「救護車開過來時，因為聲波被車子推著走，傳得比較快，所以音調越來越高，最靠近時最高。遠方的星系發生紅移，意思是星系發出的光變成了紅色，表示那些星系溫度比較低。」</p>
+      </section>
+
+      <section class="slide" data-title="課末四題" data-note="<b>學生現在做什麼</b><p>獨立完成四題單選，首次提交後才看解析。</p><p class='hint'>答案：1(B)　2(B)　3(C)　4(A)。第1、2、3題分別對應 M01、M02、M03。</p>">
+        <p class="time">44–50分鐘｜課末檢核</p><h2>課末四題單選</h2>
+        <ol class="quiz-list"><li>救護車經過時的音高（不是音量）變化</li><li>聲源移動時，前後方的波長與頻率</li><li>觀察者移動時，頻率改變的原因</li><li>星系光譜線的移動</li></ol>
+        <div class="card"><p>學生網頁：第 6 步「課末四題」；紙本：學習單最後兩頁。</p></div>
+      </section>
+    </main>
+  </div>
+  <footer class="projection-footer">
+    <div class="note-box" id="note"></div>
+    <div class="nav-buttons"><button type="button" id="hint">顯示教師提示</button><button type="button" id="prev">上一頁</button><button type="button" id="next" class="primary">下一頁</button></div>
+  </footer>
+  <script>
+  (()=>{const slides=[...document.querySelectorAll('.slide')],rail=document.getElementById('rail'),note=document.getElementById('note');let i=0;
+  slides.forEach((s,k)=>{const li=document.createElement('li');li.innerHTML=`<button type="button"><span>${String(k+1).padStart(2,'0')}</span>${s.dataset.title}</button>`;li.firstChild.onclick=()=>go(k);rail.append(li);});
+  function go(k){i=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,n)=>s.classList.toggle('is-active',n===i));[...rail.children].forEach((li,n)=>li.classList.toggle('is-active',n===i));note.innerHTML=slides[i].dataset.note;document.getElementById('stage').scrollTop=0;try{parent.postMessage({type:'local-course-state',title:'教師同步投影｜'+slides[i].dataset.title},'*')}catch(_){}}
+  document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('hint').onclick=e=>{document.body.classList.toggle('show-hint');e.target.textContent=document.body.classList.contains('show-hint')?'隱藏教師提示':'顯示教師提示';};
+  document.addEventListener('keydown',e=>{if(e.target.closest('iframe,input,textarea'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}});
+  let t0=null,acc=0,timer=null;const out=document.getElementById('timer'),tb=document.getElementById('timer-toggle');
+  function tick(){const s=Math.floor((acc+(t0?Date.now()-t0:0))/1000);out.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  tb.onclick=()=>{if(t0){acc+=Date.now()-t0;t0=null;clearInterval(timer);tb.textContent='繼續計時';}else{t0=Date.now();timer=setInterval(tick,500);tb.textContent='暫停計時';}};
+  document.getElementById('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.();};
+  go(0);})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Textbook reading layout, matched to the supplied forest template. */
+html.forest-book{--paper:#f7f3e9;--soft:#eee8d9;--ink:#19322e;--muted:#586a62;--line:#d3cebf;--action:#146c64;--white:#fffefa;--heading:"Songti TC","Noto Serif TC",serif;--body:"PingFang TC","Microsoft JhengHei",sans-serif;height:100%;background:var(--paper);overflow:hidden;color:var(--ink)}
+.forest-book *{box-sizing:border-box}
+.forest-book body{margin:0;height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);font:18px/1.9 var(--body)}
+.forest-book [hidden]{display:none!important}
+.forest-book .book-header,.forest-book .book-footer,.forest-book .portal-back{display:none!important}
+.forest-book #book-main{position:relative;inset:auto;width:100%;height:calc(100dvh - 66px);margin:0;padding:0;overflow:hidden;background:var(--paper)}
+.forest-book .book-page:not(.cover-page){width:100%;height:100%;min-height:0;max-height:none;margin:0;padding:0!important;overflow:hidden;background:var(--paper);color:var(--ink);animation:none;transform:none;box-shadow:none;border:0}
+.forest-book .book-page::before{display:none!important}
+.forest-book .forest-storage{display:none!important}
+.forest-sheet{height:100%;max-width:1280px;margin:auto;padding:28px 44px 22px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.forest-head{flex:none;margin:0;padding:0;border:0;background:transparent}
+.forest-kicker{display:flex;align-items:center;gap:12px;margin:0 0 10px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em}
+.forest-kicker::before{content:"";width:32px;height:1px;background:var(--action);flex:none}
+.forest-head h1{font:700 36px/1.4 var(--heading);letter-spacing:.025em;margin:0 0 10px;color:var(--ink);border:0;padding:0}
+.forest-head .forest-intro{font:16px/1.75 var(--body);color:var(--muted);margin:0;max-width:1100px}
+.forest-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:stretch}
+.forest-body.is-wide{grid-template-columns:minmax(0,1fr)}
+.forest-column{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.forest-block-label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;color:var(--muted);font-size:12px;line-height:1.6;letter-spacing:.05em;font-weight:600}
+.forest-prose{min-height:0;flex:1;overflow:visible;padding-bottom:16px;font:18px/1.95 var(--body);color:var(--muted)}
+.forest-book .forest-prose h2{font:700 24px/1.6 var(--heading);color:var(--ink);margin:0 0 14px;display:block;padding:0;background:transparent;border:0;box-shadow:none}
+.forest-book .forest-prose h2>span{display:inline;background:none;color:var(--action);border:0;border-radius:0;padding:0;margin-right:9px;width:auto;height:auto;font:inherit}
+.forest-book .forest-prose p{font:inherit;line-height:inherit;margin:0 0 16px;color:inherit;max-width:none}
+.forest-prose p:last-child{margin-bottom:0}
+.forest-prose strong,.forest-prose b{font-weight:750;color:var(--ink)}
+.forest-prose :is(ul,ol){font:inherit;line-height:1.85;padding-left:24px;margin:0 0 14px}
+.forest-prose li{margin:0 0 12px;font:inherit;color:inherit}
+.forest-prose :is(.definition-pair,.socratic-note,.scope-note,.closing-paragraph,.model-note){margin:14px 0;padding:14px 17px;background:var(--soft);border:0;border-left:3px solid var(--action);border-radius:0;color:var(--ink);font-size:16px;line-height:1.8;box-shadow:none}
+.forest-prose .definition-pair{display:grid;grid-template-columns:1fr;gap:10px}
+.forest-prose .definition-pair>div{padding:0;border:0;background:none}
+.forest-prose .socratic-note b{display:block;margin-bottom:6px}
+.forest-media{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;overflow:visible}
+.forest-book .forest-media :is(figure,.multimodal-figure){margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;position:static;overflow:visible;color:var(--ink);min-height:0}
+.forest-media>.multimodal-figure,.forest-media>figure{display:flex;flex-direction:column;gap:10px;height:100%;max-height:100%}
+.forest-book .forest-media .figure-label{padding:0;margin:0;background:transparent;color:var(--action);font:600 12px/1.6 var(--body);border:0;border-radius:0;box-shadow:none;flex:none}
+.forest-book .forest-media>figure>img{width:100%;height:0;min-height:80px;flex:1;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:4px;max-height:none}
+.forest-book .forest-media>figure>canvas{display:block;width:100%;height:0;min-height:100px;flex:1;object-fit:contain;max-width:100%;max-height:none;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.forest-book .forest-media figcaption{font:14px/1.75 var(--body);color:var(--muted);padding:0;margin:0;border:0;background:transparent;flex:none}
+.forest-media figcaption b{color:var(--ink)}
+.forest-book .forest-media .figure-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start;padding:0;margin:0;border:0;border-radius:0;background:transparent;flex:none}
+.forest-book .forest-media .figure-controls button{font:600 13px/1.4 var(--body);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:4px;padding:7px 10px;min-height:34px;box-shadow:none;white-space:normal}
+.forest-media .figure-controls button:hover,.forest-media .figure-controls button.is-active{background:var(--action);color:white;border-color:var(--action)}
+.forest-book .forest-media .water-stage{height:0!important;min-height:90px;flex:1;position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.forest-media .water-stage>canvas,.forest-media .water-3d-host{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important}
+.forest-media .water-3d-host canvas{width:100%!important;height:100%!important}
+.forest-book .forest-media>figure>.probe-canvas{flex:0 0 76px;min-height:76px;height:76px;object-fit:contain}
+.forest-book .forest-media .amplitude-readout{padding:6px 9px;background:var(--soft);border:0;display:flex;gap:10px;align-items:start;flex:none;font:13px/1.6 var(--body)}
+.forest-media .amplitude-readout b{font-size:inherit;white-space:nowrap}
+.forest-media .amplitude-readout span{font-size:inherit;line-height:inherit}
+.forest-book .forest-media .parameter-row{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none}
+.forest-media .parameter-row span{font:13px/1.6 var(--body);padding:4px 7px;border:1px solid var(--line);color:var(--ink);background:var(--soft)}
+.forest-media .apparatus-order{font:600 15px/1.8 var(--body);padding:12px;background:var(--soft);color:var(--ink);border:0;flex:none}
+.forest-media .compare-table{width:100%;font:16px/1.7 var(--body);border-collapse:collapse;margin:0;background:transparent}
+.forest-media .compare-table :is(th,td){padding:13px 12px;border:1px solid var(--line);font:inherit;color:var(--ink);background:transparent;vertical-align:top}
+.forest-media .compare-table th{background:var(--soft);font-weight:700}
+.forest-media .page4-interference-map{margin:0;padding:16px;background:var(--soft);border:0;border-radius:4px;display:flex;flex-direction:column;gap:12px;font:15px/1.8 var(--body)}
+.forest-media .map-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.forest-media .map-pair article{padding:14px;background:var(--white);border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.forest-media .map-pair h2{font:700 21px/1.5 var(--heading);color:var(--ink)}
+.forest-media .map-pair strong{font-size:17px;color:var(--action)}
+.forest-media .map-pair p,.forest-media .map-to-lines p,.forest-media .book-energy-boundary,.forest-media .map-intro{font:inherit;margin:4px 0;color:var(--muted)}
+.forest-media .map-key-terms{font-size:14px}
+.forest-takeaway{flex:none;background:var(--soft);border-left:3px solid var(--action);padding:13px 18px;color:var(--ink);display:flex;gap:18px;align-items:start}
+.forest-takeaway h3{flex:none;font:700 14px/1.8 var(--body);margin:0;white-space:nowrap}
+.forest-takeaway p{font:15px/1.8 var(--body);margin:0;flex:1}
+.forest-note-button{font:600 12px/1.6 var(--body);border:1px solid var(--line);border-radius:3px;padding:5px 9px;color:var(--action);background:var(--white);flex:none}
+.forest-pager{position:fixed;z-index:1000;inset:auto 0 0;height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 28px;border-top:1px solid var(--line);background:var(--white);color:var(--ink);font:14px/1.5 var(--body)}
+.forest-pager button{background:transparent;color:inherit;border:0;padding:8px 10px;min-height:40px;font:inherit;display:flex;align-items:center;gap:10px}
+.forest-pager button:disabled{opacity:.35;cursor:default}
+.forest-page-count{display:flex;flex-direction:column;align-items:center;font:12px/1.6 var(--body);color:var(--muted)}
+.forest-page-count b{font:500 13px/1.6 ui-monospace,monospace;color:var(--ink);letter-spacing:.08em}
+.forest-pager :focus-visible,.forest-book button:focus-visible,.forest-book input:focus-visible{outline:3px solid var(--action);outline-offset:3px}
+.forest-book .forest-media .life-card img{width:100%;height:0;flex:1;min-height:120px;object-fit:contain;background:var(--soft)}
+.forest-gallery{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}
+.forest-gallery figure{display:flex;flex-direction:column;min-height:0;margin:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+.forest-gallery figure img{flex:1;min-height:0;width:100%;height:0;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.forest-gallery figcaption{font:16px/1.8 var(--body);padding:12px 0 0;color:var(--muted)}
+.forest-book .forest-exercise{position:relative;height:100%;padding:0!important;margin:0!important;border:0!important;box-shadow:none;background:transparent;overflow:visible;display:flex;flex-direction:column;gap:12px}
+.forest-exercise .exam-head{display:flex;justify-content:flex-start;align-items:center;gap:20px;padding:0 180px 0 0;background:transparent;border:0;font:14px/1.6 var(--body);color:var(--muted);min-height:40px}
+.forest-exercise .exam-head h2{font:700 22px/1.5 var(--heading);color:var(--ink);margin:0}
+.forest-exercise form{min-height:0;flex:1;display:flex;flex-direction:column;gap:12px}
+.forest-exercise fieldset{margin:0;padding:0;border:0;color:var(--ink);background:transparent}
+.forest-exercise legend{font:700 20px/1.7 var(--heading);padding:0 0 14px;color:var(--ink);width:100%}
+.forest-exercise legend span{display:inline;font:inherit;background:none;color:var(--action);border:0;padding:0 10px 0 0}
+.forest-exercise label{font:17px/1.8 var(--body);display:flex;align-items:start;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:8px 14px;margin:0 0 8px;min-height:42px}
+.forest-exercise input{margin-top:8px;flex:none;accent-color:var(--action)}
+.forest-exercise .check-answers{position:absolute;top:0;right:0;align-self:flex-start;font:600 15px/1.6 var(--body);background:var(--ink);color:var(--white);border:1px solid var(--ink);border-radius:4px;padding:8px 17px;min-height:40px}
+.forest-exercise .answer-panel{display:none;background:var(--soft);border-left:3px solid var(--action);padding:11px 15px;font:16px/1.8 var(--body);color:var(--ink);margin:12px 0}
+.forest-exercise .answer-panel.is-visible{display:block}
+.forest-prose.is-reference{font-size:16px}
+.forest-dialog{position:fixed;inset:0;width:min(760px,calc(100vw - 40px));max-height:calc(100dvh - 60px);padding:26px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);overflow:auto;font:17px/1.9 var(--body);z-index:5000}
+.forest-dialog::backdrop{background:#14201980}
+.forest-dialog>.forest-dialog-close{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--white);padding:7px 13px;border-radius:4px;color:var(--ink);font:600 14px/1.6 var(--body)}
+.forest-dialog .ai-prompt-card{margin:20px 0 0;border:0;background:transparent;color:var(--ink);box-shadow:none;padding:0}
+.forest-dialog .ai-prompt-body{color:var(--ink);padding:14px 0;font:inherit}
+.forest-dialog .ai-prompt-text{font:inherit;color:var(--ink);background:var(--soft);margin:12px 0;padding:18px;border:0}
+.forest-dialog .ai-prompt-node,.forest-dialog .ai-prompt-actions{font:15px/1.7 var(--body);color:var(--muted)}
+.forest-dialog .ai-prompt-actions button{color:var(--ink);background:var(--white);border:1px solid var(--line);padding:8px 15px;border-radius:3px}
+.forest-book .cover-page{height:100%;min-height:0;padding:0;overflow:hidden;display:block;background:#142019;color:#f7f3e9;animation:none!important;transform:none!important;opacity:1}
+.forest-book .cover-background{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;transform:none;animation:none}
+.forest-book .cover-content{top:9%;left:6%;width:60%;max-width:none;padding:0}
+.forest-book .cover-content h1{font-family:var(--heading);font-size:clamp(42px,5.8vw,80px)}
+.forest-book .cover-physics{bottom:30px;left:6%;right:6%;display:grid;grid-template-columns:repeat(3,1fr)}
+.forest-zoom{font:600 12px/1.5 var(--body);color:var(--action);padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:var(--white);min-height:28px}
+.forest-dialog.is-media{width:min(1400px,calc(100vw - 32px));height:calc(100dvh - 32px);max-height:calc(100dvh - 32px);padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.forest-dialog.is-media>.forest-dialog-close{position:static;float:none;align-self:flex-end;flex:none}
+.forest-dialog.is-media>.forest-dialog-content{flex:1;min-height:0;display:flex;flex-direction:column}
+.forest-dialog .forest-media{height:100%;font-size:17px}
+.forest-dialog .forest-media .figure-controls{justify-content:center}
+.forest-dialog .forest-media figcaption{font-size:15px}
+.forest-book .forest-media .map-to-lines{padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--white);margin:0}
+.forest-book .forest-media .map-pair h2{margin:6px 0;font-family:var(--heading)}
+.forest-book .forest-media .map-key-constructive{color:var(--action)}
+.forest-book .forest-media .map-key-destructive{color:#9b4a32}
+.forest-book .forest-media .map-key-terms span{color:var(--muted)}
+.forest-body.is-wide>.forest-column:has(>.forest-media){max-height:none}
+@media(max-width:600px){.forest-book .forest-media>.film-canvas>canvas{min-height:80px}}
+@media(max-height:760px){.forest-book .forest-media .page4-interference-map{font-size:14px;line-height:1.7;padding:12px;gap:8px}.forest-book .forest-media .map-pair article{padding:10px}.forest-book .forest-media .map-pair h2{font-size:19px}.forest-book .forest-media .map-pair strong{font-size:16px}.forest-book .forest-media .map-to-lines{padding:8px 10px}}
+@media(max-height:650px){.forest-book .forest-media>.water-figure{gap:6px}.forest-book .forest-media .water-stage{min-height:65px}.forest-book .forest-media .amplitude-readout{padding:4px 8px}}
+@media(max-width:600px){.forest-gallery{grid-template-columns:1fr}.forest-book .forest-media .page4-interference-map{font-size:14px;line-height:1.7;padding:10px;gap:8px}.forest-book .forest-media .map-pair{gap:8px}.forest-book .forest-media .map-pair article{padding:8px}.forest-book .forest-media .map-pair h2{font-size:17px;line-height:1.5}.forest-book .forest-media .map-pair strong{font-size:16px}.forest-book .forest-media .map-key-terms{font-size:12px;flex-direction:row;gap:10px}.forest-book .forest-media>.water-figure{gap:6px}.forest-book .forest-media .water-stage{min-height:65px}.forest-exercise .exam-head{padding-right:0;gap:10px;min-height:28px}.forest-exercise .exam-head h2{font-size:18px}.forest-exercise .check-answers{position:static}.forest-exercise legend{font-size:18px;line-height:1.65;padding-bottom:10px}.forest-exercise label{font-size:16px;line-height:1.65;padding:6px 10px;min-height:38px;margin-bottom:5px}.forest-exercise form{gap:8px}.forest-prose .book-energy-boundary{padding:10px}}
+@media(min-width:1800px){.forest-sheet{max-width:1540px;padding:40px 50px 28px;gap:26px}.forest-head h1{font-size:44px}.forest-head .forest-intro{font-size:19px}.forest-kicker,.forest-block-label{font-size:14px}.forest-prose{font-size:21px}.forest-book .forest-prose h2{font-size:28px}.forest-book .forest-media figcaption{font-size:17px}.forest-takeaway p{font-size:18px}.forest-takeaway h3{font-size:17px}}
+@media(max-height:760px){.forest-sheet{padding:18px 32px 14px;gap:13px}.forest-head h1{font-size:30px;margin-bottom:6px}.forest-kicker{margin-bottom:6px}.forest-head .forest-intro{font-size:15px;line-height:1.65}.forest-prose{font-size:17px;line-height:1.85}.forest-book .forest-prose h2{font-size:22px;margin-bottom:10px}.forest-book .forest-prose p{margin-bottom:12px}.forest-takeaway{padding:10px 15px;gap:13px}.forest-takeaway p{font-size:14px}.forest-takeaway h3{font-size:13px}.forest-book .forest-media figcaption{font-size:13px;line-height:1.65}.forest-book .forest-media .figure-controls button{font-size:12px;padding:5px 8px;min-height:31px}.forest-book .forest-media>figure>.probe-canvas{flex-basis:58px;min-height:58px;height:58px}.forest-exercise label{font-size:16px;padding:6px 12px;margin-bottom:6px}.forest-exercise legend{font-size:18px;padding-bottom:10px}.forest-exercise .answer-panel{font-size:15px;line-height:1.7;padding:9px 13px}.forest-body{gap:26px}}
+@media(max-width:850px){.forest-sheet{padding-left:22px;padding-right:22px}.forest-body{gap:22px}.forest-head h1{font-size:29px}.forest-head .forest-intro{font-size:15px}.forest-prose{font-size:17px}.forest-takeaway{display:block}.forest-takeaway h3{margin-bottom:3px}.forest-note-button{float:right}.forest-book .forest-prose h2{font-size:21px}}
+@media(max-width:600px){.forest-sheet{padding:18px 18px 12px;gap:12px}.forest-body{grid-template-columns:1fr!important}.forest-column:has(>.forest-media){max-height:42%}.forest-head h1{font-size:25px}.forest-head .forest-intro{font-size:14px}.forest-prose{font-size:16px;line-height:1.85}.forest-gallery{gap:12px}.forest-gallery figcaption{font-size:13px}.forest-pager{padding:8px 12px;font-size:12px}.forest-pager button{padding:6px}.forest-page-count{font-size:10px}.forest-page-count b{font-size:12px}.forest-book .forest-media figcaption{font-size:12px}.forest-takeaway p{font-size:13px}.forest-book .cover-physics{display:none}.forest-book .cover-content{width:85%;top:16%}.forest-dialog{font-size:16px;padding:18px}}
+@media print{html.forest-book,html.forest-book body{height:auto;overflow:visible}.forest-pager{display:none}.forest-book #book-main{height:auto;overflow:visible}.forest-book .book-page,.forest-book .book-page[hidden],.forest-sheet,.forest-sheet[hidden]{display:block!important;height:auto;overflow:visible}.forest-storage{display:none!important}}

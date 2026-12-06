@@ -1,0 +1,86 @@
+/* 嵌在 app 外殼（iframe）裡時的樣式：導覽移到外殼左側，頁內導覽與返回鈕隱藏 */
+html.embedded .site-nav { display: none !important; }
+html.embedded .portal-back { display: none !important; }
+html.embedded .chapter-tabs { display: none !important; }
+html.embedded .book-header { grid-template-columns: 1fr auto; }
+html.embedded .hero { min-height: 0; }
+html.embedded .pg-bar { bottom: 12px; }
+
+/* lucide 圖示尺寸：跟著文字 */
+svg.lucide { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+.teacher-icon svg.lucide { width: 26px; height: 26px; }
+.pg-bar svg.lucide { width: 24px; height: 24px; vertical-align: middle; }
+.header-actions button, .book-footer button, .portal-back, nav[aria-label="投影片控制"] button { display: inline-flex; align-items: center; gap: 6px; }
+.header-actions button svg.lucide { width: 16px; height: 16px; }
+.button svg.lucide, .main-action svg.lucide, .supplement-card b svg.lucide { margin-left: 2px; }
+
+/* 延伸互動頁自帶的「返回教材入口」（target=_top 會跳出外殼）：嵌入時隱藏，導覽交給外殼 */
+html.embedded a[title="返回教材入口"], html.embedded a[href="../../index.html"][target="_top"] { display: none !important; }
+
+/* 延伸互動頁（帶有 #elastic-onepage 樣式的四頁）：橫式畫面一律單一畫面、不捲動。
+   那段樣式把 body 改成 height:auto 並允許捲動，畫布又會沿用先前較大的高度，視窗矮一點就超出。
+   橫式時恢復原本的 100dvh 版面，畫布吃掉剩餘高度；直式（手機）維持可捲動。 */
+@media (orientation: landscape) {
+  html:has(#elastic-onepage) { height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
+  html:has(#elastic-onepage) body { height: 100dvh !important; min-height: 0 !important; overflow: hidden !important; }
+  html:has(#elastic-onepage) body :is(.flex-1, .flex-grow, main):has(canvas),
+  html:has(#elastic-onepage) body :is(#canvas-container, #canvasContainer, .canvas-container, .simulation-area, #simulation-container, #simulation-area) { min-height: 0 !important; }
+  /* 薄膜干涉：控制區在橫式時左右並排（原本要 1024px 以上才並排，嵌在外殼裡常常不到） */
+  html:has(#elastic-onepage) .main-container { min-height: 0; padding-bottom: 0; }
+  html:has(#elastic-onepage) .main-container > .flex.flex-col { flex-direction: row !important; }
+  html:has(#elastic-onepage) .main-container > .flex.flex-col > :first-child { width: 40%; }
+  html:has(#elastic-onepage) .main-container > .flex.flex-col > :last-child { width: 60%; min-width: 0; flex-direction: row !important; align-items: center; }
+  /* 狀態卡內部與下方兩格原本靠 md（768px）斷點才橫排；橫式時直接指定，不靠斷點 */
+  html:has(#elastic-onepage) .main-container > .flex.flex-col > :last-child > :first-child { width: auto !important; flex: 0 0 auto; text-align: left; }
+  html:has(#elastic-onepage) .main-container > .flex.flex-col > :last-child > :last-child { width: auto !important; flex: 1 1 0; min-width: 0; border-top: 0 !important; border-left: 1px solid #475569; padding-top: 0 !important; padding-left: 1rem; }
+  html:has(#elastic-onepage) .main-container > .flex.flex-col > :last-child ul { justify-content: flex-start; }
+  html:has(#elastic-onepage) .main-container > .grid.grid-cols-12 > :first-child { grid-column: span 3 / span 3 !important; min-width: 0; }
+  html:has(#elastic-onepage) .main-container > .grid.grid-cols-12 > :last-child { grid-column: span 9 / span 9 !important; min-width: 0; }
+  html:has(#elastic-onepage) .main-container > .grid.grid-cols-12 > :first-child > span:first-child { white-space: nowrap; }
+}
+/* 窄的橫式畫面（外殼左欄展開的 iPad）：「觀察顏色」那格放不下兩段文字，省略前面的標籤 */
+@media (orientation: landscape) and (max-width: 820px) {
+  html:has(#elastic-onepage) .main-container > .grid.grid-cols-12 > :first-child > span:first-child { display: none; }
+  html:has(#elastic-onepage) .main-container > .grid.grid-cols-12 > :first-child { justify-content: center; }
+}
+
+/* 教師同步投影：橫式畫面每張投影片都要一個畫面放完、不捲動。
+   超高的投影片由 course-bridge.js 的 fitSlide() 等比例縮進畫面，這裡先把造成固定溢出的規則關掉。 */
+@media (orientation: landscape) {
+  .projection-shell .slide { overflow: hidden !important; }
+  .projection-shell .slide .slide-body { min-height: 0 !important; }
+  .projection-shell .slide-rail { scrollbar-width: none; }
+  .projection-shell .slide-rail::-webkit-scrollbar { display: none; }
+}
+/* 第 2、3 節投影片在 1000px 以下會改成單欄直排；橫式畫面寬度夠，維持左右兩欄才放得下 */
+@media (orientation: landscape) and (min-width: 700px) and (max-width: 1000px) {
+  html:not(:has(link[href*="teacher-projection.css"])) .projection-shell :is(.hero-layout, .split-layout, .sim-layout, .photo-layout, .comparison-layout) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) !important; gap: 20px !important; }
+  html:not(:has(link[href*="teacher-projection.css"])) .projection-shell .finish-layout { grid-template-columns: 1.1fr .9fr !important; gap: 20px !important; }
+}
+/* 投影片裡的畫布與圖不可比欄位寬（第 1 節第 8 張的畫布會衝出右邊） */
+@media (orientation: landscape) {
+  .projection-shell .slide-body :is(canvas, svg, img) { max-width: 100%; }
+}
+@media (orientation: landscape) {
+  /* 第 3 節裝置投影片：兩欄最小寬度寫死 560＋390px，側欄加上去就衝出右邊 */
+  .projection-shell .apparatus-layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr) !important; }
+  .projection-shell .slide-body > * { min-width: 0; }
+}
+/* 矮畫面時左側投影片清單收緊，免得多出幾 px 可捲 */
+@media (orientation: landscape) and (max-height: 760px) {
+  .projection-shell .slide-rail { padding-top: 8px !important; padding-bottom: 6px !important; }
+  .projection-shell .slide-rail button { padding-top: 2px !important; padding-bottom: 2px !important; }
+  .projection-shell .slide-rail li { margin: 1px 0 !important; }
+  .projection-shell .rail-tip { display: none; }
+}
+
+html.embedded .reveal{opacity:1;transform:none}html.embedded .skip-link{z-index:100001}html.embedded .app-header{box-shadow:none}html.embedded body:has(.lesson-stage){overflow-x:hidden}html.embedded .pg-page{overscroll-behavior:contain}
+
+@media(min-width:750px){html.embedded body:has(header.hero) header.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;padding:58px 5vw 70px}html.embedded body:has(header.hero) .hero h1{font-size:clamp(38px,5.4vw,70px)}html.embedded body:has(header.hero) .hero-visual{display:block;min-width:0}html.embedded body:has(header.hero) .hero-visual img{width:100%;height:auto}html.embedded body:has(header.hero) .hero-lead{font-size:clamp(14px,1.5vw,18px)}}
+
+@media(min-width:750px){html.embedded body:has(header.hero) header.hero{min-height:calc(100dvh - 112px)}}
+
+@media(min-width:750px){html.embedded.pg-doc body:has(header.hero) header.hero{min-height:calc(100dvh - 112px)!important}}
+
+/* Two inquiry cases across three class periods. */
+html.embedded body:has(header.hero) .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:800px){html.embedded body:has(header.hero) .lesson-grid{grid-template-columns:1fr}}
