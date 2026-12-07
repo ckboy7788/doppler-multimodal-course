@@ -8,7 +8,7 @@
   <title>都卜勒效應｜多模態物理教科書</title>
   <link rel="stylesheet" href="../../media/ui/book.css">
   <link rel="stylesheet" href="../../media/ui/embed.css"><script src="../../media/ui/lucide.min.js" defer></script><script src="../../media/ui/embed.js" defer></script>
-  <link rel="stylesheet" href="../../media/ui/textbook-forest.css?v=4"><script src="../../media/ui/textbook-forest.js?v=4" defer></script>
+  <link rel="stylesheet" href="../../media/ui/textbook-forest.css?v=5"><script src="../../media/ui/textbook-forest.js?v=5" defer></script>
   <style>
     .audio-pair{display:grid;gap:8px;padding:10px 12px;background:#fff}
     .audio-pair label{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:10px;font:800 .8rem/1.3 ui-sans-serif,system-ui,sans-serif;color:#0d625e}
@@ -23,7 +23,7 @@
   <header class="book-header">
     <div class="book-brand"><span>高中物理</span><b>都卜勒效應</b></div>
     <nav class="chapter-tabs" aria-label="全冊章節">
-      <button type="button" data-page-go="0" data-page-end="0" data-short="封">封面</button><button type="button" data-page-go="1" data-page-end="4" data-short="一">一　聲波的都卜勒效應</button><button type="button" data-page-go="5" data-page-end="6" data-short="二">二　光的都卜勒效應與應用</button><button type="button" data-page-go="7" data-page-end="7" data-short="整">總整理</button><button type="button" data-page-go="8" data-page-end="8" data-short="源">資料來源</button></nav>
+      <button type="button" data-page-go="0" data-page-end="0" data-short="封">封面</button><button type="button" data-page-go="1" data-page-end="5" data-short="一">一　聲波的都卜勒效應</button><button type="button" data-page-go="6" data-page-end="7" data-short="二">二　光的都卜勒效應與應用</button><button type="button" data-page-go="8" data-page-end="8" data-short="整">總整理</button><button type="button" data-page-go="9" data-page-end="9" data-short="源">資料來源</button></nav>
     <div class="header-actions"><button id="fullscreen-book" type="button">全螢幕閱讀</button></div>
   </header>
   <main id="book-main" tabindex="-1">
@@ -81,11 +81,9 @@
           <p>救護車從遠處開過來時，警笛聽起來比較尖；經過身旁的那一刻，音高突然降下來；開遠之後，聽起來比較低沉。如果救護車停在路邊鳴笛，不論你站在哪裡，聽到的音高都一樣。</p>
           <p>像這樣，因為<strong>波源與觀察者在兩者連線上有相對速度</strong>，使觀察到的頻率（稱為<strong>視頻率</strong>）和波源發出的頻率不同的現象，稱為<strong>都卜勒效應</strong>。這個名稱來自十九世紀奧地利物理學家都卜勒。不只聲波，所有的波動（包括光）都有都卜勒效應。</p>
           <h2 data-fig="fig-1-2"><span>2</span>音高與音量要分開看</h2>
-          <p>聽到的<strong>音高</strong>由頻率決定，聲音的<strong>大小</strong>則主要和距離有關。救護車越來越近，聲音越來越大，這是音量的變化；但接近的這段時間，音高大致停在比原本高的位置，並不是越靠近越高。</p>
+          <p>聽到的<strong>音高</strong>由頻率決定，聲音的<strong>大小</strong>則主要和距離有關。救護車越來越近，聲音越來越大，這是音量的變化；但接近的這段時間，音高大致停在比原本高的位置，並不是越靠近越高。音高要到經過身旁時才明顯往下掉，原因留到本章最後一節「決定頻率的是接近速度」再說明。</p>
           
           <aside class="socratic-note"><span>邊聽邊判斷</span><p>播放 S2，回答兩件事：① 聲音最大聲是在什麼時候？② 頻率在什麼時候下降得最快？<br>參考答案：兩件事都發生在救護車經過你正前方附近。接近的途中聲音一直變大，頻率卻幾乎不變，所以「越來越大聲」不代表「越來越高」。</p></aside>
-          <h2 data-fig="fig-1-3"><span>3</span>你不在行車路線上</h2>
-          <p>那麼音高為什麼要到經過身旁時才往下掉？因為你站在路邊，<strong>不在救護車的行車路線上</strong>。決定頻率的，是救護車沿著「車與你的連線」方向的速度分量 <i>v</i> cos<i>θ</i>（<i>θ</i> 是車速方向與連線的夾角，見圖 1-3）。救護車在遠方時 <i>θ</i> 很小，接近速度幾乎等於車速，頻率較高而且幾乎不變；靠近身旁時 <i>θ</i> 很快變大，接近速度變小，頻率開始往下掉；經過你正前方的瞬間，連線方向的分量是零，頻率等於警笛原本的頻率；駛離之後變成遠離，頻率較低。</p>
         </article>
         <figure class="multimodal-figure" id="fig-1-1">
           <div class="figure-label">生活情境</div>
@@ -99,12 +97,7 @@
             <label>S1 警笛原本的音<audio controls preload="none" src="../../media/doppler/s1-siren-700hz.mp3"></audio></label>
             <label>S2 救護車經過<audio controls preload="none" src="../../media/doppler/s2-ambulance-pass.mp3"></audio></label>
           </div>
-          <figcaption><b>圖 1-2　救護車經過時的頻率與音量。</b>S2聲音檔與本圖依同一物理模型合成：警笛為700 Hz單一頻率，車速每秒20公尺，行車路線距離聽者6公尺（位置關係見圖 1-3）。真實警笛會高低音交替，這裡改成單一頻率，比較容易聽出變化。</figcaption>
-        </figure>
-        <figure class="multimodal-figure" id="fig-1-3">
-          <div class="figure-label">位置示意</div>
-          <img src="../../media/doppler/e1-geometry.png" alt="聽者站在離行車路線 d 的路邊；救護車在遠方、靠近、正前方、駛離四個位置時，車速 v 與沿連線方向的分量 v cosθ">
-          <figcaption><b>圖 1-3　聽者不在行車路線上。</b>紅色箭頭是車速 <i>v</i>，藍色箭頭是沿「車與你連線」方向的分量 <i>v</i> cos<i>θ</i>。遠方時接近速度幾乎等於 <i>v</i>；越靠近身旁分量越小；正前方時為零；駛離後變成遠離。示意圖，非比例。</figcaption>
+          <figcaption><b>圖 1-2　救護車經過時的頻率與音量。</b>S2聲音檔與本圖依同一物理模型合成：警笛為700 Hz單一頻率，車速每秒20公尺，行車路線距離聽者6公尺（位置關係見圖 1-8）。真實警笛會高低音交替，這裡改成單一頻率，比較容易聽出變化。</figcaption>
         </figure>
       </div>
     </section>
@@ -123,18 +116,18 @@
           <h2 data-fig="fig-1-4"><span>2</span>波速不變，波長改變</h2>
           <p>波源移動，改變的是觀察者接收到的波長，稱為<strong>視波長</strong>。同一介質中聲速固定，由 v＝fλ 可知：波源朝觀察者移動時，視波長比原波長短，前方的人聽到的頻率比警笛原本的頻率高；波源背離觀察者移動時，視波長比原波長長，後方的人聽到的頻率比較低。</p>
           <p>要注意：聲源移動並<strong>不會</strong>讓聲波在前方傳得比較快。每一圈擴大的速率都一樣，改變的只是圓心的位置。</p>
-          <aside class="socratic-note coral"><span>想一想</span><p>圖 1-5(b) 中，站在甲處和乙處的人，聽到的頻率哪一個較高？聲波傳到兩人耳朵的速率一樣嗎？<br>參考答案：甲處較高。聲波傳到兩人那裡的速率一樣，都是空氣中的聲速；不同的是波長，甲處的視波長較短，所以頻率較高。</p></aside>
+          <aside class="socratic-note coral"><span>想一想</span><p>圖 1-4(b) 中，站在甲處和乙處的人，聽到的頻率哪一個較高？聲波傳到兩人耳朵的速率一樣嗎？<br>參考答案：甲處較高。聲波傳到兩人那裡的速率一樣，都是空氣中的聲速；不同的是波長，甲處的視波長較短，所以頻率較高。</p></aside>
         </article>
         <figure class="multimodal-figure" id="fig-1-3">
           <div class="figure-label">生活情境</div>
           <img src="../../media/doppler/e2-ambulance-waves.png" alt="救護車向右開，車子前方的波前較密，後方的波前較疏；前方與後方各站一人">
-          <figcaption><b>圖 1-4　行駛中的救護車與前後的路人。</b>示意圖，非比例；為了看得清楚，車速畫得比真實快很多。前方的人遇到較密的波前，後方的人遇到較疏的波前。</figcaption>
+          <figcaption><b>圖 1-3　行駛中的救護車與前後的路人。</b>示意圖，非比例；為了看得清楚，車速畫得比真實快很多。前方的人遇到較密的波前，後方的人遇到較疏的波前。</figcaption>
         </figure>
         <figure class="multimodal-figure" id="fig-1-4">
           <div class="figure-label">波前圖</div>
           <img src="../../media/doppler/f3-moving-source.png" alt="(a)聲源靜止時波前為等間距同心圓；(b)聲源向右移動時，右側甲處波前密集、左側乙處稀疏">
           <a class="sim-link" href="../supplements/doppler-wavefront.html">開啟都卜勒波前模擬 →</a>
-          <figcaption><b>圖 1-5　聲源靜止與聲源移動的波前。</b>非比例圖；為了看得清楚，(b)的聲源速度畫成聲速的一半，實際救護車比聲速慢得多。(b)中甲處（前方）間距約為(a)的一半，乙處（後方）約為1.5倍。</figcaption>
+          <figcaption><b>圖 1-4　聲源靜止與聲源移動的波前。</b>非比例圖；為了看得清楚，(b)的聲源速度畫成聲速的一半，實際救護車比聲速慢得多。(b)中甲處（前方）間距約為(a)的一半，乙處（後方）約為1.5倍。</figcaption>
         </figure>
       </div>
     </section>
@@ -159,12 +152,12 @@
           <div class="figure-label">示意圖</div>
           <img src="../../media/doppler/f4-moving-observer.png" alt="喇叭靜止，波前為同心圓；丙朝喇叭走，丁背離喇叭走，戊站著不動">
           <a class="sim-link" href="../supplements/doppler-wavefront.html">在模擬中讓觀察者移動 →</a>
-          <figcaption><b>圖 1-6　聲源靜止、觀察者移動。</b>丙朝喇叭走、丁背離喇叭走、戊站著不動。三人所在處的波前間距相同，不同的是單位時間內越過他們的波前個數。</figcaption>
+          <figcaption><b>圖 1-5　聲源靜止、觀察者移動。</b>丙朝喇叭走、丁背離喇叭走、戊站著不動。三人所在處的波前間距相同，不同的是單位時間內越過他們的波前個數。</figcaption>
         </figure>
         <figure class="multimodal-figure" id="fig-1-6">
           <div class="figure-label">生活例子</div>
           <img src="../../media/doppler/e3-zebra-crossing.png" alt="斑馬線白線間距固定；慢慢走每秒約踩過一條白線，快步走每秒約踩過兩條">
-          <figcaption><b>圖 1-7　走過斑馬線。</b>白線間距不變，就像空氣中的波長不變；走得越快，每秒踩過的白線越多，就像觀察者每秒接收到的波前越多。</figcaption>
+          <figcaption><b>圖 1-6　走過斑馬線。</b>白線間距不變，就像空氣中的波長不變；走得越快，每秒踩過的白線越多，就像觀察者每秒接收到的波前越多。</figcaption>
         </figure>
       </div>
     </section>
@@ -174,14 +167,15 @@
       <header class="chapter-head"><p class="chapter-kicker">一　聲波的都卜勒效應</p><h1>整理聲波的都卜勒效應</h1></header>
       <div class="closing-grid">
         <article class="closing-prose">
-          <h2>兩種情形，一個規則</h2>
-          <table class="compare-table"><thead><tr><th>情況</th><th>視波速</th><th>視波長</th><th>視頻率</th></tr></thead><tbody><tr><td>觀察者面向波源移動</td><td>變大</td><td>不變</td><td>變高</td></tr><tr><td>觀察者背離波源移動</td><td>變小</td><td>不變</td><td>變低</td></tr><tr><td>波源面向觀察者移動</td><td>不變</td><td>變短</td><td>變高</td></tr><tr><td>波源背離觀察者移動</td><td>不變</td><td>變長</td><td>變低</td></tr><tr><td>共同規則</td><td colspan="3">在連線上相對接近，視頻率變高；相對遠離，視頻率變低；連線上的相對速度越大，變化越多。波源本身發出的頻率沒有改變。</td></tr></tbody></table>
+          <h2>三個量，各和誰有關</h2>
+          <table class="compare-table"><thead><tr><th>量</th><th>和誰有關</th><th>怎麼變</th></tr></thead><tbody><tr><td>視波速</td><td>觀察者的移動</td><td>觀察者面向波源移動變大，背離變小；與波源移動無關</td></tr><tr><td>視波長</td><td>波源的移動</td><td>波源面向觀察者移動變短，背離變長；與觀察者移動無關</td></tr><tr><td>視頻率</td><td>兩者的相對速度</td><td>相對接近變高，相對遠離變低；相對速度越大，變化越多</td></tr></tbody></table>
+          <p>視頻率＝視波速÷視波長，所以觀察者移動（改變視波速）或波源移動（改變視波長），都會讓視頻率改變；波源本身發出的頻率沒有改變。這裡的「相對速度」要取沿兩者連線方向的分量，下一節說明。</p>
           <p class="closing-paragraph" data-fig="fig-1-7"><b>本節小結：</b>救護車上的醫護人員和警笛一起移動，兩者沒有相對運動，所以聽到的是警笛原本的頻率。站在路邊的人和救護車之間有相對運動，才會聽到音高改變。本課只作定性判斷，不推導頻率公式。</p>
         </article>
                 <figure class="multimodal-figure" id="fig-1-7">
           <div class="figure-label">生活例子</div>
           <img src="../../media/doppler/e4-medic-vs-roadside.png" alt="救護車車廂內的醫護人員和車子一起前進；路邊的人站著不動">
-          <figcaption><b>圖 1-8　車上的人與路邊的人。</b>車上的醫護人員和警笛一起移動，聽到原本的頻率；路邊的人和救護車之間有相對運動，聽到的頻率會改變。</figcaption>
+          <figcaption><b>圖 1-7　車上的人與路邊的人。</b>車上的醫護人員和警笛一起移動，聽到原本的頻率；路邊的人和救護車之間有相對運動，聽到的頻率會改變。</figcaption>
         </figure>
         <section class="exam-box" aria-labelledby="s1-exam-title">
           <div class="exam-head"><p>代表性課本試題</p><h2 id="s1-exam-title">概念檢核</h2><span>共 2 題</span></div>
@@ -208,8 +202,33 @@
       </div>
     </section>
 
-    <section class="book-page section-page section-start" data-page="5" data-short="光的都卜勒效應" hidden>
+    <section class="book-page section-page" data-page="5" data-short="接近速度" hidden>
       <div class="page-number">05</div>
+      <header class="chapter-head">
+        <p class="chapter-kicker">一　聲波的都卜勒效應</p>
+        <h1>決定頻率的是「接近速度」</h1>
+        <p class="chapter-deck">前面說「相對接近，頻率變高」。這裡的「接近」，指的是沿著波源與觀察者連線方向的速度分量，不是相對速度的大小。</p>
+      </header>
+      <div class="reading-grid">
+        <article class="prose-column">
+          <h2 data-fig="fig-1-8"><span>1</span>你不在行車路線上</h2>
+          <p>S2 聲音檔的情境是：你站在離行車路線 6 公尺的路邊，救護車以固定車速 <i>v</i> 開過去。整個過程中，救護車相對於你的速度大小一直都是 <i>v</i>，沒有改變；可是你聽到的頻率卻先高、後低。可見決定頻率的不是相對速度的大小。</p>
+          <p>真正有影響的，是救護車沿「車與你的連線」方向的速度分量 <i>v</i> cos<i>θ</i>，其中 <i>θ</i> 是車速方向與連線的夾角。這個分量朝向你，就是<strong>接近速度</strong>；背離你，就是<strong>遠離速度</strong>。</p>
+          <h2 data-fig="fig-1-8"><span>2</span>救護車經過時，接近速度怎麼變</h2>
+          <p>救護車在遠方時 <i>θ</i> 很小，接近速度幾乎等於車速，頻率較高而且幾乎不變；靠近身旁時 <i>θ</i> 很快變大，接近速度變小，頻率開始往下掉；經過你正前方的瞬間，速度和連線垂直，連線方向的分量是零，頻率等於警笛原本的頻率；駛離之後變成遠離，而且遠離速度越來越接近 <i>v</i>，頻率較低。</p>
+          <p>對照圖 1-2：頻率在第 4.9 秒附近下降得最快，正是救護車經過你正前方的時候。</p>
+          <aside class="socratic-note coral"><span>想一想</span><p>救護車經過你正前方的瞬間發出一個波前，你聽到這個波前的頻率比警笛原本的高、低還是相同？<br>參考答案：相同。那一刻車速和連線垂直，沿連線方向沒有接近或遠離的分量。</p></aside>
+        </article>
+        <figure class="multimodal-figure" id="fig-1-8">
+          <div class="figure-label">位置示意</div>
+          <img src="../../media/doppler/e1-geometry.png" alt="聽者站在離行車路線 d 的路邊；救護車在遠方、靠近、正前方、駛離四個位置時，車速 v 與沿連線方向的分量 v cosθ">
+          <figcaption><b>圖 1-8　決定頻率的是沿連線方向的速度分量。</b>紅色箭頭是車速 <i>v</i>，大小一直不變；藍色箭頭是沿「車與你連線」方向的分量 <i>v</i> cos<i>θ</i>，遠方時接近 <i>v</i>，越靠近身旁越小，正前方時為零，駛離後變成遠離。示意圖，非比例。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="book-page section-page section-start" data-page="6" data-short="光的都卜勒效應" hidden>
+      <div class="page-number">06</div>
       <header class="chapter-head">
         <p class="chapter-kicker">二　光的都卜勒效應與應用</p>
         <h1>光的都卜勒效應：紅移與藍移</h1>
@@ -238,8 +257,8 @@
       </div>
     </section>
 
-    <section class="book-page section-page" data-page="6" data-short="生活與科技應用" hidden>
-      <div class="page-number">06</div>
+    <section class="book-page section-page" data-page="7" data-short="生活與科技應用" hidden>
+      <div class="page-number">07</div>
       <header class="chapter-head">
         <p class="chapter-kicker">二　光的都卜勒效應與應用</p>
         <h1>生活與科技中的都卜勒效應</h1>
@@ -281,8 +300,8 @@
       </div>
     </section>
 
-    <section class="book-page section-page" data-page="7" data-short="總整理" hidden>
-      <div class="page-number">07</div>
+    <section class="book-page section-page" data-page="8" data-short="總整理" hidden>
+      <div class="page-number">08</div>
       <header class="chapter-head"><p class="chapter-kicker">總整理</p><h1>都卜勒效應統整表</h1><p class="chapter-deck">判斷時只要問一件事：波源與觀察者在兩者連線上，是相對接近還是相對遠離？</p></header>
       <div class="closing-grid">
         <article class="closing-prose">
@@ -307,8 +326,8 @@
       </div>
     </section>
 
-    <section class="book-page references-page" data-page="8" data-short="資料來源與授權" hidden>
-      <div class="page-number">08</div>
+    <section class="book-page references-page" data-page="9" data-short="資料來源與授權" hidden>
+      <div class="page-number">09</div>
       <header class="chapter-head"><p class="chapter-kicker">全冊集中列示</p><h1>資料來源與授權</h1><p class="chapter-deck">本教材的中文課文、示意圖、互動模擬與聲音檔皆為自行撰寫或製作；外部資源只以連結引用，不重製內容。</p></header>
       <div class="reference-grid">
         <section><h2>課程依據</h2><ol>

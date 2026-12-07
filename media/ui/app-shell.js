@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), shell=$('#shell'),frame=$('#frame'),tree=$('#tree');
 const C='/course/',HOME=C+'index.html',root=new URL('./',location.href);root.hash='';root.search='';
 
-  const TEXTBOOK_PAGES = ["封面","救護車的音高","聲源移動","觀察者移動","整理與例題","光的都卜勒效應","生活與科技應用","總整理","資料來源與授權"];
+  const TEXTBOOK_PAGES = ["封面","救護車的音高","聲源移動","觀察者移動","整理與例題","接近速度","光的都卜勒效應","生活與科技應用","總整理","資料來源與授權"];
   const tb = (i) => ({ label: TEXTBOOK_PAGES[i], href: `${C}library/textbook/index.html#p=${i}`, icon: "file-text", kind: "textbook", page: i });
   const NAV = [
     { group: "開始" },
@@ -11,10 +11,10 @@ const C='/course/',HOME=C+'index.html',root=new URL('./',location.href);root.has
     { group: "整合教科書" },
     { label: "都卜勒效應：聲與光的頻率改變", icon: "book-open", open: true, children: [
       tb(0),
-      { label: "一　聲波的都卜勒效應", icon: "audio-lines", children: [tb(1), tb(2), tb(3), tb(4)] },
-      { label: "二　光的都卜勒效應與應用", icon: "sun", children: [tb(5), tb(6)] },
-      tb(7),
+      { label: "一　聲波的都卜勒效應", icon: "audio-lines", children: [tb(1), tb(2), tb(3), tb(4), tb(5)] },
+      { label: "二　光的都卜勒效應與應用", icon: "sun", children: [tb(6), tb(7)] },
       tb(8),
+      tb(9),
     ] },
     { group: "一節課" },
     { label: "第 1 節　都卜勒效應（50分鐘）", icon: "graduation-cap", open: true, children: [
