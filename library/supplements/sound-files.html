@@ -11,5 +11,6 @@ img{display:block;width:100%;height:auto;border-radius:10px}.muted{color:#526965
 <h1>救護車聲音檔</h1><p class="muted">兩個聲音檔都依物理模型合成，不是錄音。真實警笛會高低音交替，這裡改成單一頻率，比較容易聽出都卜勒效應。</p>
 <div class="card"><h2>S1　警笛原本的音</h2><p>700 Hz 單一頻率，長 3 秒。先聽這個，記住原本的音高。</p><audio controls preload="none" src="../../media/doppler/s1-siren-700hz.mp3"></audio><p><a class="dl" href="../../media/doppler/s1-siren-700hz.mp3" download data-native-open>下載 mp3</a></p></div>
 <div class="card"><h2>S2　救護車經過</h2><p>約 10 秒。駛近時約 744 Hz，約第 4.9 秒最接近，之後降到約 661 Hz；音量隨距離變化，最接近時最大。</p><audio controls preload="none" src="../../media/doppler/s2-ambulance-pass.mp3"></audio><p><a class="dl" href="../../media/doppler/s2-ambulance-pass.mp3" download data-native-open>下載 mp3</a></p></div>
+<div class="card"><h2>聲音檔的情境</h2><img src="../../media/doppler/e1-geometry.png" alt="聽者站在離行車路線 d 的路邊；救護車在遠方、靠近、正前方、駛離時，車速 v 與沿連線方向的分量 v cosθ"><p class="muted">聽者站在離行車路線 6 公尺的路邊。決定頻率的是救護車沿「車與聽者連線」方向的速度分量 v cosθ：遠方時接近 v，越靠近越小，正前方時為零，之後變成遠離。示意圖，非比例。</p></div>
 <div class="card"><h2>頻率與音量時間圖</h2><img src="../../media/doppler/f2-pitch-loudness.png" alt="上圖為聽到的頻率，約第4.9秒由約744赫茲降到約661赫茲；下圖為相對音量，在同一時刻最大"><p class="muted">模型設定：警笛 700 Hz、車速每秒 20 公尺、行車路線距聽者 6 公尺、聲速每秒 340 公尺。時間軸與 S2 聲音檔相同。</p></div>
 </main></body></html>

@@ -16,9 +16,10 @@
     '警笛本身的頻率沒有改變；救護車<strong>接近</strong>時聽到的頻率較高，<strong>遠離</strong>時較低。<strong>音量</strong>與<strong>音高</strong>要分開判斷。',
     '聲源移動時，波速不變；前方<strong>波長變短、頻率變高</strong>，後方<strong>波長變長、頻率變低</strong>。',
     '觀察者移動時，空氣中的<strong>波長不變</strong>；改變的是觀察者<strong>每秒接收的波前數</strong>。',
-    '波源與觀察者<strong>互相接近</strong>，頻率變高；<strong>互相遠離</strong>，頻率變低；沒有相對運動，頻率不變。',
+    '波源與觀察者在連線上<strong>相對接近</strong>，視頻率變高；<strong>相對遠離</strong>，視頻率變低；連線上沒有相對速度，頻率不變。',
     '光譜線往長波長移動稱為<strong>紅移</strong>，表示光源遠離；往短波長移動稱為<strong>藍移</strong>，表示光源接近。',
     '<strong>測速雷達</strong>、<strong>都卜勒超音波</strong>與<strong>氣象雷達</strong>都由反射波的頻率變化判斷物體的運動。',
+    '只看<strong>連線上</strong>的相對運動：相對接近，視頻率變高；相對遠離，視頻率變低。觀察者移動改變<strong>視波速</strong>，波源移動改變<strong>視波長</strong>。',
     '本教材的圖片、模擬與聲音檔皆為自製；外部資源僅以連結引用。'
   ];
   const data = sources.map((source, index) => ({ source, index, recipes: [], sheets: [], notes: [], built: false, view: 0 }));
@@ -127,12 +128,12 @@
     if(recipe.type==='concept')focusTitle=recipe.node.dataset.conceptItem?'概念檢核｜第 '+recipe.node.dataset.conceptItem+' 題':'課末四題概念檢核';
     sheet.append(header(d, continuation,focusTitle));
     const body = document.createElement('div'); body.className = 'forest-body'; sheet.append(body);
-    const text = document.createElement('div'); text.className = 'forest-prose' + (d.index === 7 ? ' is-reference' : '');
+    const text = document.createElement('div'); text.className = 'forest-prose' + (d.index === 8 ? ' is-reference' : '');
     let mediaHost;
     if (recipe.type === 'reading') {
       if (recipe.text.length) {
         const column = document.createElement('div'); column.className = 'forest-column';
-        const label = document.createElement('div'); label.className = 'forest-block-label'; label.textContent = d.index === 7 ? '資料來源與授權' : '課文內容'; column.append(label, text); body.append(column);
+        const label = document.createElement('div'); label.className = 'forest-block-label'; label.textContent = d.index === 8 ? '資料來源與授權' : '課文內容'; column.append(label, text); body.append(column);
       }
       if (recipe.media) {
         const column = document.createElement('div'); column.className = 'forest-column';
