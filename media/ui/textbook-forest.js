@@ -86,7 +86,13 @@
     for (const child of [...source.children]) visit(child);
     // The same original media node follows the related text across reading pages.
     // Controls, model state, images and field listeners are never cloned.
-    groups.forEach((text, i) => d.recipes.push({ type: 'reading', text, media: media.length ? media[Math.min(media.length - 1, Math.floor(i * media.length / groups.length))] : null }));
+    const byId = id => media.find(m => m.id === id);
+    let lastMedia = null;
+    groups.forEach((text, i) => {
+      const tagged = text.flatMap(n => [n, ...n.querySelectorAll('[data-fig]')]).find(n => n.dataset && n.dataset.fig && byId(n.dataset.fig));
+      const m = tagged ? byId(tagged.dataset.fig) : (lastMedia || (media.length ? media[Math.min(media.length - 1, Math.floor(i * media.length / groups.length))] : null));
+      lastMedia = m; d.recipes.push({ type: 'reading', text, media: m });
+    });
     const used = new Set(d.recipes.map(r => r.media));
     media.filter(e => !used.has(e)).forEach(node => d.recipes.push({ type: 'reading', text: [], media: node }));
     const packed=[];for(const recipe of d.recipes){const previous=packed.at(-1);if(previous?.type==='reading'&&recipe.type==='reading'&&previous.media===recipe.media)previous.text.push(...recipe.text);else packed.push(recipe);}d.recipes=packed;
@@ -165,7 +171,7 @@
       for (const photo of recipe.photos || []) moveToStorage(photo);
     }
     d.sheets.forEach(v => v.sheet.remove()); d.sheets = [];
-    const recipes=d.recipes.flatMap(r=>innerWidth<=600&&r.type==='gallery'?r.photos.map(photo=>({...r,base:r,photos:[photo]})):r.type==='reading'&&r.text.length&&r.media&&(innerWidth<=600||innerHeight<650)?[{...r,base:r,media:null},{...r,base:r,text:[]}]:[r]);
+    const recipes=d.recipes.flatMap(r=>innerWidth<=600&&r.type==='gallery'?r.photos.map(photo=>({...r,base:r,photos:[photo]})):r.type==='reading'&&r.text.length&&r.media&&innerWidth<=600?[{...r,base:r,media:null},{...r,base:r,text:[]}]:[r]);
     for (const recipe of recipes) {
       let view = makeSheet(d, recipe, d.sheets.length > 0), count = 0;
       if (recipe.type === 'reading') {
