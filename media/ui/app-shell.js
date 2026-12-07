@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), shell=$('#shell'),frame=$('#frame'),tree=$('#tree');
 const C='/course/',HOME=C+'index.html',root=new URL('./',location.href);root.hash='';root.search='';
 
-  const TEXTBOOK_PAGES = ["封面","救護車的音高","聲源移動","觀察者移動","整理與例題","接近速度","光的都卜勒效應","生活與科技應用","總整理","資料來源與授權"];
+  const TEXTBOOK_PAGES = ["封面","救護車的音高","聲源移動","觀察者移動","整理與例題","接近速度與遠離速度","光的都卜勒效應","生活與科技應用","總整理","資料來源與授權"];
   const tb = (i) => ({ label: TEXTBOOK_PAGES[i], href: `${C}library/textbook/index.html#p=${i}`, icon: "file-text", kind: "textbook", page: i });
   const NAV = [
     { group: "開始" },
